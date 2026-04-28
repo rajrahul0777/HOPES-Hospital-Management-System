@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Schedule — HOPES</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+<link rel="stylesheet" href="shared.css"/>
+</head>
+<body>
+<div id="sidebarMount"></div>
+<div class="app-wrapper">
+  <div style="width:var(--sidebar-w);flex-shrink:0;"></div>
+  <div class="main-content">
+    <div id="headerMount"></div>
+    <div class="page-body">
+      <div class="row g-3">
+        <!-- Calendar -->
+        <div class="col-xl-4">
+          <div class="card-panel mb-3">
+            <div class="cal-header">
+              <button class="btn-sm-icon edit" style="border-radius:8px;" onclick="changeMonth(-1)"><i class="bi bi-chevron-left"></i></button>
+              <h5 class="font-heading" style="font-size:1rem;font-weight:700;" id="calMonthLabel">March 2026</h5>
+              <button class="btn-sm-icon edit" style="border-radius:8px;" onclick="changeMonth(1)"><i class="bi bi-chevron-right"></i></button>
+            </div>
+            <div class="cal-grid" id="calGrid"></div>
+          </div>
+
+          <div class="card-panel p-3">
+            <h5 class="font-heading" style="font-size:.9rem;font-weight:700;margin-bottom:14px;">Availability Settings</h5>
+            <div class="mb-3">
+              <label class="form-label-custom">Consultation Days</label>
+              <div class="d-flex gap-2 flex-wrap" id="dayBtns"></div>
+            </div>
+            <div class="row g-2 mb-3">
+              <div class="col-6"><label class="form-label-custom">Start</label><input type="time" class="form-control-custom" value="09:00"/></div>
+              <div class="col-6"><label class="form-label-custom">End</label><input type="time" class="form-control-custom" value="17:00"/></div>
+            </div>
+            <div class="mb-3"><label class="form-label-custom">Slot Duration</label>
+              <select class="form-control-custom"><option>30 minutes</option><option>45 minutes</option><option>60 minutes</option></select>
+            </div>
+            <button class="btn-primary-custom w-100" style="justify-content:center;"><i class="bi bi-check-lg"></i> Save Availability</button>
+          </div>
+        </div>
+
+        <!-- Slots -->
+        <div class="col-xl-8">
+          <div class="card-panel">
+            <div class="cal-header">
+              <h5 class="font-heading" style="font-size:.95rem;font-weight:700;">Schedule — Sunday, 15 March 2026</h5>
+              <button class="btn-primary-custom" style="font-size:.78rem;padding:6px 14px;"><i class="bi bi-slash-circle"></i> Block Slot</button>
+            </div>
+            <div style="padding:0 20px 20px;">
+              <div class="slot-item"><div class="slot-time">09:00 AM</div><div class="doc-avatar" style="flex-shrink:0;">PR</div><div><div style="font-weight:600;">Priya Rawat</div><div class="text-sub">Cardiology Checkup</div></div><span class="badge-status badge-confirmed ms-auto">Confirmed</span><div class="d-flex gap-1 ms-2"><button class="btn-sm-icon view-btn"><i class="bi bi-eye-fill"></i></button><button class="btn-sm-icon edit"><i class="bi bi-arrow-repeat"></i></button></div></div>
+              <div class="slot-item"><div class="slot-time">10:00 AM</div><div class="doc-avatar" style="flex-shrink:0;background:linear-gradient(135deg,#f39c12,#e74c3c);">RM</div><div><div style="font-weight:600;">Rahul Mehta</div><div class="text-sub">Follow-up — Neurology</div></div><span class="badge-status badge-pending ms-auto">Pending</span><div class="d-flex gap-1 ms-2"><button class="btn-sm-icon view-btn"><i class="bi bi-check-lg"></i></button><button class="btn-sm-icon del"><i class="bi bi-x-lg"></i></button></div></div>
+              <div class="slot-item"><div class="slot-time">11:00 AM</div><div class="doc-avatar" style="flex-shrink:0;background:linear-gradient(135deg,#06d6a0,#1a73e8);">SK</div><div><div style="font-weight:600;">Sunita Kumari</div><div class="text-sub">New Patient Consultation</div></div><span class="badge-status badge-confirmed ms-auto">Confirmed</span><div class="d-flex gap-1 ms-2"><button class="btn-sm-icon view-btn"><i class="bi bi-eye-fill"></i></button><button class="btn-sm-icon edit"><i class="bi bi-arrow-repeat"></i></button></div></div>
+              <div class="slot-item" style="background:#f8fafc;opacity:.65;"><div class="slot-time" style="color:var(--text-light);">12:00 PM</div><div style="flex:1;text-align:center;font-size:.82rem;color:var(--text-light);font-style:italic;">— Lunch Break —</div></div>
+              <div class="slot-item"><div class="slot-time">02:00 PM</div><div class="doc-avatar" style="flex-shrink:0;background:linear-gradient(135deg,#1a73e8,#06d6a0);">DP</div><div><div style="font-weight:600;">Deepa Patel</div><div class="text-sub">ECG Review</div></div><span class="badge-status badge-confirmed ms-auto">Confirmed</span><div class="d-flex gap-1 ms-2"><button class="btn-sm-icon view-btn"><i class="bi bi-eye-fill"></i></button><button class="btn-sm-icon edit"><i class="bi bi-arrow-repeat"></i></button></div></div>
+              <div class="slot-item" style="border:2px dashed var(--border);"><div class="slot-time" style="color:var(--text-light);">03:00 PM</div><div style="flex:1;font-size:.82rem;color:var(--text-light);">Available — <a href="book-appointment.html" style="color:var(--primary);font-weight:600;">Book Now</a></div><a href="book-appointment.html" class="btn-outline-custom" style="font-size:.75rem;padding:5px 12px;"><i class="bi bi-plus-lg"></i> Book</a></div>
+              <div class="slot-item" style="border:2px dashed var(--border);"><div class="slot-time" style="color:var(--text-light);">04:00 PM</div><div style="flex:1;font-size:.82rem;color:var(--text-light);">Available — <a href="book-appointment.html" style="color:var(--primary);font-weight:600;">Book Now</a></div><a href="book-appointment.html" class="btn-outline-custom" style="font-size:.75rem;padding:5px 12px;"><i class="bi bi-plus-lg"></i> Book</a></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+<script src="shared.js"></script><script src="layout.js"></script>
+<script>
+safeInjectLayout('doctor','schedule.html');
+const days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const active=[0,1,2,3,4];
+const btn=document.getElementById('dayBtns');
+days.forEach((d,i)=>{
+  const s=document.createElement('span');
+  s.className='pill-tag '+(active.includes(i)?'pill-blue':'');
+  s.style.cssText='cursor:pointer;background:'+(active.includes(i)?'':'var(--border)')+';color:'+(active.includes(i)?'var(--primary)':'var(--text-light)');
+  s.textContent=d;
+  s.onclick=()=>{
+    const on=s.style.color.includes('primary')||s.style.color==='var(--primary)';
+    s.style.background=on?'var(--border)':'var(--primary-light)';
+    s.style.color=on?'var(--text-light)':'var(--primary)';
+  };
+  btn.appendChild(s);
+});
+</script>
+</body>
+</html>

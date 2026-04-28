@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Prescriptions — HOPES</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+<link rel="stylesheet" href="shared.css"/>
+</head>
+<body>
+<div id="sidebarMount"></div>
+<div class="app-wrapper">
+  <div style="width:var(--sidebar-w);flex-shrink:0;"></div>
+  <div class="main-content">
+    <div id="headerMount"></div>
+    <div class="page-body">
+      <div class="row g-3">
+        <!-- List -->
+        <div class="col-xl-7">
+          <div class="card-panel p-3">
+            <div class="section-header mb-3"><h5>Prescription Records</h5><button class="btn-primary-custom" style="font-size:.78rem;padding:6px 14px;"><i class="bi bi-plus-lg"></i> New Rx</button></div>
+            <div class="mb-3"><input type="text" class="form-control-custom" placeholder="🔍  Search by patient, medicine, date…"/></div>
+
+            <!-- Rx 1 -->
+            <div class="rx-card">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <div><div class="rx-drug" style="font-size:1rem;">Priya Rawat — <span style="color:var(--primary);">#RX-2024-0142</span></div>
+                <div class="rx-dosage" style="color:var(--text-light);">Dr. Anjali Sharma · 10 Mar 2026</div></div>
+                <div class="d-flex gap-2"><span class="badge-status badge-confirmed">Active</span><button class="btn-sm-icon view-btn"><i class="bi bi-download"></i></button><button class="btn-sm-icon edit"><i class="bi bi-printer-fill"></i></button></div>
+              </div>
+              <div class="row g-2 mt-1">
+                <div class="col-md-6"><div style="background:var(--body-bg);border-radius:8px;padding:10px;"><div class="rx-drug">Metoprolol 25mg</div><div class="rx-dosage">1 tablet twice daily after meals</div><div class="rx-duration mt-1">30 days</div></div></div>
+                <div class="col-md-6"><div style="background:var(--body-bg);border-radius:8px;padding:10px;"><div class="rx-drug">Aspirin 75mg</div><div class="rx-dosage">1 tablet once daily morning</div><div class="rx-duration mt-1">30 days</div></div></div>
+              </div>
+              <div style="margin-top:10px;font-size:.78rem;color:var(--text-light);">Follow-up: 10 Apr 2026 · <i class="bi bi-chat-left-text"></i> Avoid strenuous activity</div>
+            </div>
+
+            <!-- Rx 2 -->
+            <div class="rx-card">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <div><div class="rx-drug" style="font-size:1rem;">Rahul Mehta — <span style="color:var(--primary);">#RX-2024-0138</span></div>
+                <div class="rx-dosage" style="color:var(--text-light);">Dr. S. Kapoor · 8 Mar 2026</div></div>
+                <div class="d-flex gap-2"><span class="badge-status badge-completed">Completed</span><button class="btn-sm-icon view-btn"><i class="bi bi-download"></i></button></div>
+              </div>
+              <div class="row g-2 mt-1">
+                <div class="col-md-6"><div style="background:var(--body-bg);border-radius:8px;padding:10px;"><div class="rx-drug">Levetiracetam 500mg</div><div class="rx-dosage">1 tablet twice daily</div><div class="rx-duration mt-1">60 days</div></div></div>
+                <div class="col-md-6"><div style="background:var(--body-bg);border-radius:8px;padding:10px;"><div class="rx-drug">Vit B12 1000mcg</div><div class="rx-dosage">1 tablet once daily</div><div class="rx-duration mt-1">30 days</div></div></div>
+              </div>
+            </div>
+
+            <!-- Rx 3 -->
+            <div class="rx-card">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <div><div class="rx-drug" style="font-size:1rem;">Sunita Kumari — <span style="color:var(--primary);">#RX-2024-0131</span></div>
+                <div class="rx-dosage" style="color:var(--text-light);">Dr. R. Gupta · 2 Mar 2026</div></div>
+                <div class="d-flex gap-2"><span class="badge-status badge-confirmed">Active</span><button class="btn-sm-icon view-btn"><i class="bi bi-download"></i></button></div>
+              </div>
+              <div class="row g-2 mt-1">
+                <div class="col-md-6"><div style="background:var(--body-bg);border-radius:8px;padding:10px;"><div class="rx-drug">Ibuprofen 400mg</div><div class="rx-dosage">1 tablet thrice daily with food</div><div class="rx-duration mt-1">7 days</div></div></div>
+                <div class="col-md-6"><div style="background:var(--body-bg);border-radius:8px;padding:10px;"><div class="rx-drug">Calcium + D3 Tab</div><div class="rx-dosage">1 tablet twice daily</div><div class="rx-duration mt-1">90 days</div></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Create Rx -->
+        <div class="col-xl-5">
+          <div class="card-panel p-3">
+            <h5 class="font-heading" style="font-size:.9rem;font-weight:700;margin-bottom:16px;"><i class="bi bi-file-medical-fill" style="color:var(--primary);margin-right:6px;"></i>Create New Prescription</h5>
+
+            <div class="mb-3"><label class="form-label-custom">Patient</label>
+              <select class="form-control-custom"><option>— Select Patient —</option><option selected>Priya Rawat — P-00421</option><option>Rahul Mehta — P-00398</option><option>Sunita Kumari — P-00356</option></select>
+            </div>
+            <div class="mb-3"><label class="form-label-custom">Appointment</label>
+              <select class="form-control-custom"><option>#APT-1042 · 15 Mar 2026 · Cardiology</option><option>#APT-1038 · 12 Mar 2026 · Cardiology</option></select>
+            </div>
+            <div class="mb-3"><label class="form-label-custom">Diagnosis</label>
+              <input type="text" class="form-control-custom" placeholder="e.g. Hypertension, Stable Angina"/></div>
+
+            <label class="form-label-custom">Medicines</label>
+            <div id="medList">
+              <div class="med-row" style="background:var(--body-bg);border-radius:10px;padding:12px;margin-bottom:8px;border:1.5px solid var(--border);">
+                <div class="row g-2">
+                  <div class="col-12"><input type="text" class="form-control-custom" placeholder="Medicine name" value="Metoprolol 25mg"/></div>
+                  <div class="col-6"><input type="text" class="form-control-custom" placeholder="Dosage" value="1 tablet"/></div>
+                  <div class="col-6"><select class="form-control-custom"><option>Twice Daily</option><option>Once Daily</option><option>Thrice Daily</option><option>SOS</option></select></div>
+                  <div class="col-6"><input type="number" class="form-control-custom" placeholder="Days" value="30"/></div>
+                  <div class="col-6"><select class="form-control-custom"><option>After meals</option><option>Before meals</option><option>With water</option><option>At bedtime</option></select></div>
+                </div>
+              </div>
+            </div>
+            <button class="btn-outline-custom mb-3 w-100" style="justify-content:center;font-size:.82rem;" onclick="addMed()"><i class="bi bi-plus-lg"></i> Add Medicine</button>
+
+            <div class="mb-3"><label class="form-label-custom">Notes / Advice</label>
+              <textarea class="form-control-custom" rows="2" style="resize:none;" placeholder="Instructions for the patient…">Avoid strenuous physical activity. Take medicines with warm water.</textarea>
+            </div>
+            <div class="mb-3"><label class="form-label-custom">Follow-up Date</label>
+              <input type="date" class="form-control-custom" value="2026-04-15"/></div>
+
+            <div class="d-flex gap-2">
+              <button class="btn-primary-custom" style="flex:1;justify-content:center;" onclick="savePx(this)"><i class="bi bi-file-medical-fill"></i> Issue Prescription</button>
+              <button class="btn-outline-custom"><i class="bi bi-printer-fill"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+<script src="shared.js"></script><script src="layout.js"></script>
+<script>
+safeInjectLayout('doctor','prescriptions.html');
+function addMed(){
+  const ml=document.getElementById('medList');
+  const d=document.createElement('div');
+  d.className='med-row';
+  d.style.cssText='background:var(--body-bg);border-radius:10px;padding:12px;margin-bottom:8px;border:1.5px solid var(--border);';
+  d.innerHTML=`<div class="row g-2"><div class="col-12"><input type="text" class="form-control-custom" placeholder="Medicine name"/></div><div class="col-6"><input type="text" class="form-control-custom" placeholder="Dosage"/></div><div class="col-6"><select class="form-control-custom"><option>Twice Daily</option><option>Once Daily</option><option>Thrice Daily</option><option>SOS</option></select></div><div class="col-6"><input type="number" class="form-control-custom" placeholder="Days"/></div><div class="col-6"><select class="form-control-custom"><option>After meals</option><option>Before meals</option><option>With water</option></select></div></div>`;
+  ml.appendChild(d);
+}
+function savePx(btn){
+  btn.innerHTML='<span class="spinner-border spinner-border-sm me-2"></span>Issuing…';btn.disabled=true;
+  setTimeout(()=>{btn.innerHTML='<i class="bi bi-check-circle-fill"></i> Issued!';btn.style.background='var(--success)';
+  setTimeout(()=>{btn.innerHTML='<i class="bi bi-file-medical-fill"></i> Issue Prescription';btn.disabled=false;btn.style.background='';},2000);},1200);
+}
+</script>
+</body>
+</html>

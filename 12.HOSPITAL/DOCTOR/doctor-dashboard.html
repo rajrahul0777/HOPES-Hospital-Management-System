@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Doctor Dashboard — HOPES</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+<link rel="stylesheet" href="shared.css"/>
+</head>
+<body>
+<div id="sidebarMount"></div>
+<div class="app-wrapper">
+  <div style="width:var(--sidebar-w);flex-shrink:0;"></div>
+  <div class="main-content">
+    <!-- <div id="headerMount"></div> -->
+       <div >
+      <nav class="top-header navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+  <div class="container-fluid">
+    <a class="navbar-brand d-flex align-items-center gap-2" href="admin-dashboard.html">
+      <div class="logo-icon"><i class="bi bi-grid-fill"></i></div>
+      <div>
+        <div class="brand-title">HOPES System</div>
+        <div class="brand-subtitle">Dashboard</div>
+      </div>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#topNavCollapse" aria-controls="topNavCollapse" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="topNavCollapse">
+      <ul class="navbar-nav mb-2 mb-lg-0 gap-2 zone-nav">
+        <li class="nav-item"><a class="nav-link active" aria-current="page" href="doctor-dashboard.html">Dashboard</a></li>
+        <li class="nav-item"><a class="nav-link" href="appointments.html">Appointments</a></li>
+        <li class="nav-item"><a class="nav-link" href="schedule.html">Schedules</a></li>
+        <li class="nav-item"><a class="nav-link" href="prescriptions.html">Prescriptions</a></li>
+         <li class="nav-item"><a class="nav-link" href="chat.html">Chat</a></li>
+       
+        
+      </ul>
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-2">
+       
+       
+        
+        <li class="nav-item dropdown">
+          <a class="profile-btn nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <div class="avatar">DR</div>
+            <div class="info">
+              <div class="name">Dr. John Doe</div>
+              <div class="role">Cardiologist</div>
+            </div>
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end">
+           
+
+            <li><a class="dropdown-item" href="login.html">Logout</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+<div class="page-header py-3 px-3 px-lg-4 bg-white border-bottom">
+  <div class="page-title">Doctor Dashboard</div>
+  <div class="breadcrumb-text">Doctor / Dashboard</div>
+</div>
+     </div>
+    <div class="page-body">
+
+      
+
+      <div class="row g-3 mb-4">
+        <div class="col-xl-3 col-md-6"><div class="stat-card" style="--c:#1a73e8;--ib:#e8f0fe;"><div class="icon-wrap"><i class="bi bi-calendar-check-fill"></i></div><div class="value">7</div><div class="label">Today's Appointments</div><div class="change up"><i class="bi bi-arrow-up-short"></i>2 more than yesterday</div></div></div>
+        <div class="col-xl-3 col-md-6"><div class="stat-card" style="--c:#06d6a0;--ib:#d1fae5;"><div class="icon-wrap"><i class="bi bi-people-fill"></i></div><div class="value">48</div><div class="label">Total Patients</div><div class="change up"><i class="bi bi-arrow-up-short"></i>3 new this week</div></div></div>
+        <div class="col-xl-3 col-md-6"><div class="stat-card" style="--c:#f39c12;--ib:#fff7ed;"><div class="icon-wrap"><i class="bi bi-file-medical-fill"></i></div><div class="value">214</div><div class="label">Prescriptions Issued</div><div class="change up"><i class="bi bi-arrow-up-short"></i>12 this month</div></div></div>
+        <div class="col-xl-3 col-md-6"><div class="stat-card" style="--c:#e74c3c;--ib:#fee2e2;"><div class="icon-wrap"><i class="bi bi-chat-dots-fill"></i></div><div class="value">3</div><div class="label">Unread Messages</div><div class="change down"><i class="bi bi-exclamation-circle-fill"></i>Needs attention</div></div></div>
+      </div>
+
+      <div class="row g-3">
+        <div class="col-xl-12">
+          <div class="card-panel">
+            <div class="d-flex align-items-center justify-content-between p-3 pb-0">
+              <h5 class="font-heading" style="font-size:1rem;font-weight:700;">Today's Appointments</h5>
+              <a href="appointments.html" class="btn-primary-custom" style="font-size:.78rem;padding:6px 14px;"><i class="bi bi-calendar3"></i> Full View</a>
+            </div>
+            <div class="p-3" style="overflow-x:auto;">
+              <table class="table-custom">
+                <thead><tr><th>Patient</th><th>Time</th><th>Type</th><th>Status</th><th>Actions</th></tr></thead>
+                <tbody>
+                  <tr><td><div class="d-flex align-items-center"><div class="doc-avatar">PR</div><div><div style="font-weight:600;">Priya Rawat</div><div class="text-sub">Cardiology Checkup</div></div></div></td><td>10:30 AM</td><td><span class="pill-tag pill-blue">In-Person</span></td><td><span class="badge-status badge-confirmed">Confirmed</span></td>
+                  <td><div class="d-flex gap-1"><button class="btn-sm-icon view-btn" title="Start"><i class="bi bi-play-fill"></i></button><button class="btn-sm-icon edit" title="Reschedule"><i class="bi bi-arrow-repeat"></i></button><button class="btn-sm-icon del" title="Cancel"><i class="bi bi-x-lg"></i></button></div></td></tr>
+                  <tr><td><div class="d-flex align-items-center"><div class="doc-avatar" style="background:linear-gradient(135deg,#06d6a0,#1a73e8);">RM</div><div><div style="font-weight:600;">Rahul Mehta</div><div class="text-sub">Follow-up</div></div></div></td><td>11:00 AM</td><td><span class="pill-tag pill-green">Video</span></td><td><span class="badge-status badge-pending">Pending</span></td>
+                  <td><div class="d-flex gap-1"><button class="btn-sm-icon view-btn"><i class="bi bi-check-lg"></i></button><button class="btn-sm-icon edit"><i class="bi bi-arrow-repeat"></i></button><button class="btn-sm-icon del"><i class="bi bi-x-lg"></i></button></div></td></tr>
+                  <tr><td><div class="d-flex align-items-center"><div class="doc-avatar" style="background:linear-gradient(135deg,#f39c12,#e74c3c);">DP</div><div><div style="font-weight:600;">Deepa Patel</div><div class="text-sub">ECG Review</div></div></div></td><td>2:00 PM</td><td><span class="pill-tag pill-blue">In-Person</span></td><td><span class="badge-status badge-confirmed">Confirmed</span></td>
+                  <td><div class="d-flex gap-1"><button class="btn-sm-icon view-btn"><i class="bi bi-play-fill"></i></button><button class="btn-sm-icon edit"><i class="bi bi-arrow-repeat"></i></button><button class="btn-sm-icon del"><i class="bi bi-x-lg"></i></button></div></td></tr>
+                  <tr><td><div class="d-flex align-items-center"><div class="doc-avatar" style="background:linear-gradient(135deg,#7c3aed,#1a73e8);">VK</div><div><div style="font-weight:600;">Vikram Kumar</div><div class="text-sub">New Patient</div></div></div></td><td>3:30 PM</td><td><span class="pill-tag pill-blue">In-Person</span></td><td><span class="badge-status badge-pending">Pending</span></td>
+                  <td><div class="d-flex gap-1"><button class="btn-sm-icon view-btn"><i class="bi bi-check-lg"></i></button><button class="btn-sm-icon edit"><i class="bi bi-arrow-repeat"></i></button><button class="btn-sm-icon del"><i class="bi bi-x-lg"></i></button></div></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          
+        </div>
+
+       
+      </div>
+    </div>
+  </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+<script src="shared.js"></script><script src="layout.js"></script>
+<script>safeInjectLayout('doctor','doctor-dashboard.html');</script>
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Patient Dashboard — HOPES</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+<link rel="stylesheet" href="shared.css"/>
+<style>
+.star-rating{font-size:1.5rem;color:var(--warning);cursor:pointer;letter-spacing:4px;}
+</style>
+</head>
+<body>
+<div id="sidebarMount"></div>
+<div class="app-wrapper">
+  <div style="width:var(--sidebar-w);flex-shrink:0;"></div>
+  <div class="main-content">
+    <!-- <div id="headerMount"></div> -->
+       <div >
+      <nav class="top-header navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+  <div class="container-fluid">
+    <a class="navbar-brand d-flex align-items-center gap-2" href="patient-dashboard.html">
+      <div class="logo-icon"><i class="bi bi-grid-fill"></i></div>
+      <div>
+        <div class="brand-title">HOPES System</div>
+        <div class="brand-subtitle">Dashboard</div>
+      </div>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#topNavCollapse" aria-controls="topNavCollapse" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="topNavCollapse">
+      <ul class="navbar-nav mb-2 mb-lg-0 gap-2 zone-nav">
+        <li class="nav-item"><a class="nav-link active" aria-current="page" href="patient-dashboard.html">Dashboard</a></li>
+        <li class="nav-item"><a class="nav-link" href="book-appointment.html">Book Appointment</a></li>
+        <li class="nav-item"><a class="nav-link" href="appointments.html">My Appointments</a></li>
+        <li class="nav-item"><a class="nav-link" href="prescriptions.html">Prescriptions</a></li>
+         <li class="nav-item"><a class="nav-link" href="chat.html">Chat</a></li>
+        
+        
+      </ul>
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-2">
+       
+       
+        
+        <li class="nav-item dropdown">
+          <a class="profile-btn nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <div class="avatar">PT</div>
+            <div class="info">
+              <div class="name">Patient User</div>
+              <div class="role">Patient</div>
+            </div>
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end">
+           
+
+            <li><a class="dropdown-item" href="login.html">Logout</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+<div class="page-header py-3 px-3 px-lg-4 bg-white border-bottom">
+  <div class="page-title">Patient Dashboard</div>
+  <div class="breadcrumb-text">Patient / Dashboard</div>
+</div>
+     </div>
+    <div class="page-body">
+
+      <div class="row g-3 mb-4">
+        <div class="col-12">
+          <div class="card-panel p-3 mb-3">
+            <div class="section-header mb-3"><h5>Patient Quick Navigation</h5></div>
+            <div class="d-flex flex-wrap gap-2">
+              <a href="patient-dashboard.html" class="btn-outline-custom btn-sm-nav">Dashboard</a>
+              <a href="book-appointment.html" class="btn-outline-custom btn-sm-nav">Book Appointment</a>
+              <a href="appointments.html" class="btn-outline-custom btn-sm-nav">My Appointments</a>
+              <a href="prescriptions.html" class="btn-outline-custom btn-sm-nav">Prescriptions</a>
+              <a href="chat.html" class="btn-outline-custom btn-sm-nav">Chat</a>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-3 mb-4">
+        <div class="col-xl-3 col-md-6"><div class="stat-card" style="--c:#1a73e8;--ib:#e8f0fe;"><div class="icon-wrap"><i class="bi bi-calendar-check-fill"></i></div><div class="value">2</div><div class="label">Upcoming Appointments</div><div class="change up"><i class="bi bi-info-circle-fill"></i>Next: 15 Mar 10:30 AM</div></div></div>
+        <div class="col-xl-3 col-md-6"><div class="stat-card" style="--c:#06d6a0;--ib:#d1fae5;"><div class="icon-wrap"><i class="bi bi-file-medical-fill"></i></div><div class="value">5</div><div class="label">Active Prescriptions</div><div class="change up"><i class="bi bi-arrow-up-short"></i>1 new this visit</div></div></div>
+        <div class="col-xl-3 col-md-6"><div class="stat-card" style="--c:#f39c12;--ib:#fff7ed;"><div class="icon-wrap"><i class="bi bi-clock-history"></i></div><div class="value">12</div><div class="label">Past Appointments</div><div class="change up"><i class="bi bi-arrow-up-short"></i>All records available</div></div></div>
+        <div class="col-xl-3 col-md-6"><div class="stat-card" style="--c:#e74c3c;--ib:#fee2e2;"><div class="icon-wrap"><i class="bi bi-bell-fill"></i></div><div class="value">3</div><div class="label">Notifications</div><div class="change down"><i class="bi bi-exclamation-circle-fill"></i>Needs attention</div></div></div>
+      </div>
+
+      <div class="row g-3">
+        <div class="col-xl-8">
+          <!-- Upcoming -->
+          <div class="card-panel mb-3">
+            <div class="d-flex align-items-center justify-content-between p-3 pb-0">
+              <h5 class="font-heading" style="font-size:1rem;font-weight:700;">My Appointments</h5>
+              <a href="book-appointment.html" class="btn-primary-custom" style="font-size:.78rem;padding:6px 14px;"><i class="bi bi-plus-lg"></i> Book New</a>
+            </div>
+            <div class="p-3" style="overflow-x:auto;">
+              <table class="table-custom">
+                <thead><tr><th>Doctor</th><th>Department</th><th>Date & Time</th><th>Type</th><th>Status</th></tr></thead>
+                <tbody>
+                  <tr><td><div class="d-flex align-items-center"><div class="doc-avatar">AS</div><div><div style="font-weight:600;">Dr. Anjali Sharma</div><div class="text-sub">Cardiologist</div></div></div></td><td><span class="pill-tag pill-blue">Cardiology</span></td><td><div>15 Mar 2026</div><div class="text-sub">10:30 AM</div></td><td><span class="pill-tag pill-green">In-Person</span></td><td><span class="badge-status badge-confirmed">Confirmed</span></td></tr>
+                  <tr><td><div class="d-flex align-items-center"><div class="doc-avatar" style="background:linear-gradient(135deg,#06d6a0,#1a73e8);">SK</div><div><div style="font-weight:600;">Dr. Sanjay Kapoor</div><div class="text-sub">Neurologist</div></div></div></td><td><span class="pill-tag pill-orange">Neurology</span></td><td><div>20 Mar 2026</div><div class="text-sub">3:00 PM</div></td><td><span class="pill-tag pill-blue">Video Call</span></td><td><span class="badge-status badge-pending">Pending</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Prescriptions -->
+          <div class="card-panel p-3">
+            <div class="section-header mb-3"><h5>Active Prescriptions</h5><a href="prescriptions.html" class="view-all">View All</a></div>
+            <div class="row g-2">
+              <div class="col-md-6"><div class="rx-card"><div class="d-flex justify-content-between align-items-start mb-2"><div><div class="rx-drug">Metoprolol 25mg</div><div class="rx-dosage">1 tablet — Twice daily after meals</div></div><span class="badge-status badge-confirmed">Active</span></div><div class="rx-duration"><i class="bi bi-clock"></i> 30 days remaining</div><div class="progress-mini"><div class="progress-mini-fill" style="width:40%"></div></div></div></div>
+              <div class="col-md-6"><div class="rx-card"><div class="d-flex justify-content-between align-items-start mb-2"><div><div class="rx-drug">Aspirin 75mg</div><div class="rx-dosage">1 tablet — Once daily morning</div></div><span class="badge-status badge-confirmed">Active</span></div><div class="rx-duration"><i class="bi bi-clock"></i> 45 days remaining</div><div class="progress-mini"><div class="progress-mini-fill" style="width:25%"></div></div></div></div>
+            </div>
+          </div>
+
+          <!-- Quick Actions -->
+          <div class="card-panel p-3 mt-3">
+            <div class="section-header mb-3"><h5>Quick Actions</h5></div>
+            <div class="row g-2">
+              <div class="col-6 col-md-3"><a href="book-appointment.html" class="btn-primary-custom" style="justify-content:center;width:100%;flex-direction:column;padding:14px;gap:6px;font-size:.78rem;"><i class="bi bi-calendar-plus-fill" style="font-size:1.2rem;"></i>Book Appointment</a></div>
+              <div class="col-6 col-md-3"><a href="prescriptions.html" class="btn-outline-custom" style="justify-content:center;width:100%;flex-direction:column;padding:14px;gap:6px;font-size:.78rem;"><i class="bi bi-file-medical-fill" style="font-size:1.2rem;"></i>Prescriptions</a></div>
+              <div class="col-6 col-md-3"><a href="chat.html" class="btn-outline-custom" style="justify-content:center;width:100%;flex-direction:column;padding:14px;gap:6px;font-size:.78rem;"><i class="bi bi-chat-dots-fill" style="font-size:1.2rem;"></i>Message Doctor</a></div>
+              <div class="col-6 col-md-3"><a href="appointments.html" class="btn-outline-custom" style="justify-content:center;width:100%;flex-direction:column;padding:14px;gap:6px;font-size:.78rem;"><i class="bi bi-clock-history" style="font-size:1.2rem;"></i>Visit History</a></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-xl-4">
+          <!-- Notifications -->
+          <div class="card-panel p-3 mb-3">
+            <div class="section-header mb-2"><h5>Notifications</h5><a href="notifications.html" class="view-all">View All</a></div>
+            <div class="notif-item unread"><div class="notif-icon" style="background:#e8f0fe;color:#1a73e8;"><i class="bi bi-calendar-event-fill"></i></div><div><div class="notif-text">Reminder: Dr. Sharma tomorrow 10:30 AM</div><div class="notif-time">Just now</div></div></div>
+            <div class="notif-item unread"><div class="notif-icon" style="background:#d1fae5;color:#065f46;"><i class="bi bi-file-medical-fill"></i></div><div><div class="notif-text">New prescription added by Dr. Anjali Sharma</div><div class="notif-time">2 hours ago</div></div></div>
+            <div class="notif-item"><div class="notif-icon" style="background:#fff7ed;color:#c2410c;"><i class="bi bi-capsule"></i></div><div><div class="notif-text">Medicine refill reminder: Metoprolol</div><div class="notif-time">Yesterday</div></div></div>
+          </div>
+
+          <!-- Rating -->
+          <div class="card-panel p-3">
+            <div class="section-header mb-3"><h5>Rate Your Last Visit</h5></div>
+            <div style="text-align:center;padding:6px 0;">
+              <div class="doc-avatar" style="width:52px;height:52px;border-radius:14px;margin:0 auto 10px;font-size:1.1rem;">AS</div>
+              <div style="font-weight:700;font-size:.95rem;">Dr. Anjali Sharma</div>
+              <div style="font-size:.78rem;color:var(--text-light);">Visit: 10 Mar 2026 · Cardiology</div>
+              <div class="star-rating mt-3 mb-2" id="starRating">☆ ☆ ☆ ☆ ☆</div>
+              <textarea class="form-control-custom" rows="3" placeholder="Share your experience…" style="font-size:.82rem;resize:none;text-align:left;"></textarea>
+              <button class="btn-primary-custom mt-3 w-100" style="justify-content:center;"><i class="bi bi-star-fill"></i> Submit Feedback</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+<script src="shared.js"></script><script src="layout.js"></script>
+<script>
+safeInjectLayout('patient','patient-dashboard.html');
+document.addEventListener('DOMContentLoaded',()=>initStarRating('starRating'));
+</script>
+</body>
+</html>

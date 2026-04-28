@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Departments — HOPES</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+<link rel="stylesheet" href="shared.css"/>
+<style>
+.dept-card{border:1.5px solid var(--border);border-radius:14px;padding:20px;text-align:center;cursor:pointer;transition:all .22s;}
+.dept-card:hover{border-color:var(--primary);box-shadow:var(--shadow-md);transform:translateY(-3px);}
+.dept-icon{width:52px;height:52px;border-radius:14px;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;}
+.dept-name{font-family:'Outfit',sans-serif;font-weight:700;font-size:.9rem;}
+.dept-count{font-size:.76rem;color:var(--text-light);margin-top:3px;}
+.dept-card .progress-mini{margin-top:10px;}
+</style>
+</head>
+<body>
+<div id="sidebarMount"></div>
+<div class="app-wrapper">
+  <div style="width:var(--sidebar-w);flex-shrink:0;"></div>
+  <div class="main-content">
+    <div id="headerMount"></div>
+    <div class="page-body">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <div style="font-size:.9rem;color:var(--text-mid);">18 Departments · 142 Doctors</div>
+               <a href="Add_department_form.html">< <button class="btn-primary-custom"><i class="bi bi-plus-lg"></i> Add Department</button></a>
+      </div>
+      <div class="row g-3" id="deptGrid"></div>
+    </div>
+  </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+<script src="shared.js"></script><script src="layout.js"></script>
+<script>
+safeInjectLayout('admin','departments.html');
+const depts=[
+  {icon:'bi-heart-pulse-fill',bg:'#e8f0fe',col:'#1a73e8',name:'Cardiology',docs:12,pct:85},
+  {icon:'bi-brain',bg:'#fff7ed',col:'#c2410c',name:'Neurology',docs:8,pct:60},
+  {icon:'bi-bandaid-fill',bg:'#d1fae5',col:'#065f46',name:'Orthopedics',docs:10,pct:72},
+  {icon:'bi-lungs-fill',bg:'#fee2e2',col:'#991b1b',name:'Pulmonology',docs:6,pct:42},
+  {icon:'bi-eye-fill',bg:'#f3e8ff',col:'#7c3aed',name:'Ophthalmology',docs:5,pct:35},
+  {icon:'bi-person-hearts',bg:'#e8f0fe',col:'#1a73e8',name:'Pediatrics',docs:9,pct:65},
+  {icon:'bi-gender-female',bg:'#fff7ed',col:'#c2410c',name:'Gynecology',docs:7,pct:50},
+  {icon:'bi-capsule-pill',bg:'#d1fae5',col:'#065f46',name:'Oncology',docs:4,pct:28},
+  {icon:'bi-moisture',bg:'#fee2e2',col:'#991b1b',name:'Dermatology',docs:6,pct:43},
+  {icon:'bi-hospital-fill',bg:'#e8f0fe',col:'#1a73e8',name:'General Medicine',docs:15,pct:90},
+  {icon:'bi-tooth',bg:'#fff7ed',col:'#c2410c',name:'Dentistry',docs:4,pct:30},
+  {icon:'bi-activity',bg:'#d1fae5',col:'#065f46',name:'Endocrinology',docs:3,pct:22},
+  {icon:'bi-heart-fill',bg:'#fee2e2',col:'#991b1b',name:'Rheumatology',docs:3,pct:20},
+  {icon:'bi-clipboard2-pulse-fill',bg:'#f3e8ff',col:'#7c3aed',name:'Psychiatry',docs:5,pct:38},
+  {icon:'bi-shield-plus',bg:'#e8f0fe',col:'#1a73e8',name:'Immunology',docs:2,pct:15},
+  {icon:'bi-droplet-fill',bg:'#fff7ed',col:'#c2410c',name:'Nephrology',docs:4,pct:32},
+  {icon:'bi-camera-fill',bg:'#d1fae5',col:'#065f46',name:'Radiology',docs:6,pct:45},
+  {icon:'bi-heart-arrow',bg:'#fee2e2',col:'#991b1b',name:'Anesthesiology',docs:5,pct:38},
+];
+document.getElementById('deptGrid').innerHTML=depts.map(d=>`
+<div class="col-xl-2 col-md-3 col-6">
+  <div class="dept-card card-panel" style="padding:18px;">
+    <div class="dept-icon" style="background:${d.bg};"><i class="bi ${d.icon}" style="color:${d.col};"></i></div>
+    <div class="dept-name">${d.name}</div>
+    <div class="dept-count">${d.docs} Doctors</div>
+    <div class="progress-mini"><div class="progress-mini-fill" style="width:${d.pct}%;background:linear-gradient(90deg,${d.col},var(--accent));"></div></div>
+  </div>
+</div>`).join('');
+</script>
+</body>
+</html>

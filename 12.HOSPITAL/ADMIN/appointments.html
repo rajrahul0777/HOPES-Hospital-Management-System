@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Appointments — HOPES</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+<link rel="stylesheet" href="shared.css"/>
+</head>
+<body>
+<div id="sidebarMount"></div>
+<div class="app-wrapper">
+  <div style="width:var(--sidebar-w);flex-shrink:0;"></div>
+  <div class="main-content">
+    <div id="headerMount"></div>
+    <div class="page-body">
+
+      <!-- Status Summary -->
+      <div class="row g-3 mb-4">
+        <div class="col-6 col-xl-3"><div class="stat-card" style="--c:#f39c12;--ib:#fff7ed;padding:14px 18px;"><div class="d-flex justify-content-between align-items-center"><div><div class="value" style="font-size:1.6rem;">24</div><div class="label">Pending</div></div><div class="icon-wrap" style="margin:0;"><i class="bi bi-hourglass-split"></i></div></div></div></div>
+        <div class="col-6 col-xl-3"><div class="stat-card" style="--c:#1a73e8;--ib:#e8f0fe;padding:14px 18px;"><div class="d-flex justify-content-between align-items-center"><div><div class="value" style="font-size:1.6rem;">58</div><div class="label">Confirmed</div></div><div class="icon-wrap" style="margin:0;"><i class="bi bi-calendar-check-fill"></i></div></div></div></div>
+        <div class="col-6 col-xl-3"><div class="stat-card" style="--c:#06d6a0;--ib:#d1fae5;padding:14px 18px;"><div class="d-flex justify-content-between align-items-center"><div><div class="value" style="font-size:1.6rem;">312</div><div class="label">Completed</div></div><div class="icon-wrap" style="margin:0;"><i class="bi bi-check-circle-fill"></i></div></div></div></div>
+        <div class="col-6 col-xl-3"><div class="stat-card" style="--c:#e74c3c;--ib:#fee2e2;padding:14px 18px;"><div class="d-flex justify-content-between align-items-center"><div><div class="value" style="font-size:1.6rem;">18</div><div class="label">Cancelled</div></div><div class="icon-wrap" style="margin:0;"><i class="bi bi-x-circle-fill"></i></div></div></div></div>
+      </div>
+
+      <!-- Filter & Actions -->
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <div class="header-search" style="flex:1;min-width:200px;">
+          <i class="bi bi-search"></i>
+          <input type="text" placeholder="Search by patient, doctor, ID…" style="width:100%;padding-left:36px;border:1.5px solid var(--border);border-radius:9px;padding-top:9px;padding-bottom:9px;font-size:.84rem;outline:none;background:#fff;"/>
+        </div>
+        <select class="form-control-custom" style="width:150px;"><option>All Departments</option><option>Cardiology</option><option>Neurology</option><option>Orthopedics</option><option>Dermatology</option></select>
+        <select class="form-control-custom" style="width:130px;"><option>All Status</option><option>Pending</option><option>Confirmed</option><option>Completed</option><option>Cancelled</option></select>
+        <input type="date" class="form-control-custom" style="width:155px;" value="2026-03-15"/>
+        <a href="book-appointment.html" class="btn-primary-custom"><i class="bi bi-plus-lg"></i> New Appointment</a>
+      </div>
+
+      <!-- Table -->
+      <div class="card-panel">
+        <div class="d-flex align-items-center justify-content-between p-3 pb-0">
+          <h5 class="font-heading" style="font-size:1rem;font-weight:700;">All Appointments</h5>
+          <span style="font-size:.8rem;color:var(--text-light);">Showing 1–8 of 412</span>
+        </div>
+        <div class="p-3" style="overflow-x:auto;">
+          <table class="table-custom">
+            <thead>
+              <tr><th>Appt. ID</th><th>Patient</th><th>Doctor</th><th>Department</th><th>Date & Time</th><th>Type</th><th>Status</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="apptTable"></tbody>
+          </table>
+        </div>
+        <div class="d-flex justify-content-between align-items-center px-3 pb-3">
+          <span style="font-size:.8rem;color:var(--text-light);">Page 1 of 42</span>
+          <div class="d-flex gap-1">
+            <button class="btn-sm-icon edit" style="border-radius:8px;"><i class="bi bi-chevron-left"></i></button>
+            <button class="btn-sm-icon" style="background:var(--primary);color:#fff;border-radius:8px;border:none;">1</button>
+            <button class="btn-sm-icon edit" style="border-radius:8px;">2</button>
+            <button class="btn-sm-icon edit" style="border-radius:8px;">3</button>
+            <button class="btn-sm-icon edit" style="border-radius:8px;"><i class="bi bi-chevron-right"></i></button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+<script src="shared.js"></script><script src="layout.js"></script>
+<script>
+// Detect zone from referrer or default to admin
+const zone = localStorage.getItem('hopeZone')||'admin';
+safeInjectLayout(zone,'appointments.html');
+
+const DATA=[
+  {id:'#APT-1042',patient:'Priya Rawat',pid:'P-00421',col:'linear-gradient(135deg,#1a73e8,#00b4d8)',doc:'Dr. A. Sharma',dept:'Cardiology',dpill:'pill-blue',date:'15 Mar 2026',time:'10:30 AM',type:'In-Person',status:'confirmed'},
+  {id:'#APT-1041',patient:'Rahul Mehta',pid:'P-00398',col:'linear-gradient(135deg,#f39c12,#e74c3c)',doc:'Dr. S. Kapoor',dept:'Neurology',dpill:'pill-orange',date:'15 Mar 2026',time:'11:00 AM',type:'Video',status:'pending'},
+  {id:'#APT-1040',patient:'Sunita Kumari',pid:'P-00356',col:'linear-gradient(135deg,#06d6a0,#1a73e8)',doc:'Dr. R. Gupta',dept:'Orthopedics',dpill:'pill-green',date:'14 Mar 2026',time:'2:00 PM',type:'In-Person',status:'completed'},
+  {id:'#APT-1039',patient:'Amit Kumar',pid:'P-00312',col:'linear-gradient(135deg,#e74c3c,#f39c12)',doc:'Dr. N. Singh',dept:'Dermatology',dpill:'pill-blue',date:'13 Mar 2026',time:'3:30 PM',type:'In-Person',status:'cancelled'},
+  {id:'#APT-1038',patient:'Deepa Patel',pid:'P-00289',col:'linear-gradient(135deg,#1a73e8,#06d6a0)',doc:'Dr. A. Sharma',dept:'Cardiology',dpill:'pill-blue',date:'12 Mar 2026',time:'9:00 AM',type:'In-Person',status:'confirmed'},
+  {id:'#APT-1037',patient:'Vikram Singh',pid:'P-00270',col:'linear-gradient(135deg,#7c3aed,#1a73e8)',doc:'Dr. M. Joshi',dept:'Pediatrics',dpill:'pill-purple',date:'11 Mar 2026',time:'11:30 AM',type:'Video',status:'completed'},
+  {id:'#APT-1036',patient:'Kavya Reddy',pid:'P-00255',col:'linear-gradient(135deg,#06d6a0,#f39c12)',doc:'Dr. S. Kapoor',dept:'Neurology',dpill:'pill-orange',date:'10 Mar 2026',time:'4:00 PM',type:'Phone',status:'pending'},
+  {id:'#APT-1035',patient:'Mohan Lal',pid:'P-00240',col:'linear-gradient(135deg,#e74c3c,#7c3aed)',doc:'Dr. R. Gupta',dept:'Orthopedics',dpill:'pill-green',date:'9 Mar 2026',time:'10:00 AM',type:'In-Person',status:'confirmed'},
+];
+const STATUS_MAP={confirmed:'badge-confirmed Confirmed',pending:'badge-pending Pending',completed:'badge-completed Completed',cancelled:'badge-cancelled Cancelled'};
+
+document.getElementById('apptTable').innerHTML=DATA.map(r=>{
+  const [cls,lbl]=STATUS_MAP[r.status].split(' ');
+  const init=r.patient.split(' ').map(w=>w[0]).join('').slice(0,2);
+  return`<tr>
+    <td style="font-family:'Outfit',sans-serif;font-weight:700;color:var(--primary);">${r.id}</td>
+    <td><div class="d-flex align-items-center"><div class="doc-avatar" style="background:${r.col};">${init}</div><div><div style="font-weight:600;">${r.patient}</div><div class="text-sub">${r.pid}</div></div></div></td>
+    <td>${r.doc}</td>
+    <td><span class="pill-tag ${r.dpill}">${r.dept}</span></td>
+    <td><div>${r.date}</div><div class="text-sub">${r.time}</div></td>
+    <td>${r.type}</td>
+    <td><span class="badge-status ${cls}">${lbl}</span></td>
+    <td><div class="d-flex gap-1">
+      <a href="bill-generate.html" class="btn-sm-icon warn" title="Generate Bill"><i class="bi bi-receipt"></i></a>
+      <button class="btn-sm-icon view-btn" title="View"><i class="bi bi-eye-fill"></i></button>
+      <button class="btn-sm-icon edit" title="Edit"><i class="bi bi-pencil-fill"></i></button>
+      <button class="btn-sm-icon del" title="Delete"><i class="bi bi-trash-fill"></i></button>
+    </div></td>
+  </tr>`;}).join('');
+</script>
+</body>
+</html>

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Book Appointment — HOPES</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+<link rel="stylesheet" href="shared.css"/>
+<style>
+.step-bar{display:flex;gap:0;margin-bottom:28px;}
+.step-item{flex:1;display:flex;flex-direction:column;align-items:center;position:relative;}
+.step-item:not(:last-child)::after{content:'';position:absolute;top:14px;left:50%;width:100%;height:2px;background:var(--border);z-index:0;}
+.step-item.done:not(:last-child)::after{background:var(--success);}
+.step-item.active:not(:last-child)::after{background:linear-gradient(90deg,var(--primary),var(--border));}
+.step-num{width:28px;height:28px;border-radius:50%;background:var(--border);color:var(--text-light);font-family:'Outfit',sans-serif;font-size:.8rem;font-weight:700;display:flex;align-items:center;justify-content:center;margin-bottom:6px;position:relative;z-index:1;transition:all .3s;}
+.step-item.active .step-num{background:var(--primary);color:#fff;box-shadow:0 3px 10px rgba(26,115,232,.4);}
+.step-item.done .step-num{background:var(--success);color:#fff;}
+.step-label{font-family:'Outfit',sans-serif;font-size:.72rem;font-weight:700;color:var(--text-light);}
+.step-item.active .step-label{color:var(--primary);}
+.step-item.done .step-label{color:var(--success);}
+
+.step-panel{display:none;}
+.step-panel.active{display:block;}
+
+.doctor-card{border:2px solid var(--border);border-radius:12px;padding:14px;cursor:pointer;transition:all .2s;margin-bottom:10px;display:flex;align-items:center;gap:14px;}
+.doctor-card:hover,.doctor-card.selected{border-color:var(--primary);background:var(--primary-light);}
+.doctor-card .doc-av-lg{width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,#1a73e8,#00b4d8);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:1rem;flex-shrink:0;}
+.doctor-card .doc-info .name{font-weight:700;font-size:.9rem;}
+.doctor-card .doc-info .spec{font-size:.78rem;color:var(--text-light);}
+.doctor-card .doc-info .rating{font-size:.76rem;color:var(--warning);margin-top:2px;}
+
+.time-slot-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
+.time-slot{padding:9px;border-radius:8px;border:1.5px solid var(--border);text-align:center;font-size:.8rem;font-weight:600;cursor:pointer;transition:all .2s;color:var(--text-mid);}
+.time-slot:hover,.time-slot.selected{border-color:var(--primary);background:var(--primary-light);color:var(--primary);}
+.time-slot.booked{background:#f8fafc;color:var(--text-light);cursor:not-allowed;text-decoration:line-through;}
+
+.type-btn{flex:1;padding:12px;border-radius:9px;border:1.5px solid var(--border);text-align:center;cursor:pointer;transition:all .2s;font-size:.82rem;font-weight:600;color:var(--text-mid);}
+.type-btn:hover,.type-btn.selected{border-color:var(--primary);background:var(--primary-light);color:var(--primary);}
+
+.summary-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);}
+.summary-row:last-child{border-bottom:none;}
+.summary-row .sk{font-size:.82rem;color:var(--text-mid);}
+.summary-row .sv{font-size:.88rem;font-weight:600;}
+</style>
+</head>
+<body>
+<div id="sidebarMount"></div>
+<div class="app-wrapper">
+  <div style="width:var(--sidebar-w);flex-shrink:0;"></div>
+  <div class="main-content">
+    <div id="headerMount"></div>
+    <div class="page-body">
+
+      <!-- Step Bar -->
+      <div class="step-bar" id="stepBar">
+        <div class="step-item done"><div class="step-num">✓</div><div class="step-label">Choose Doctor</div></div>
+        <div class="step-item active"><div class="step-num">2</div><div class="step-label">Date & Time</div></div>
+        <div class="step-item"><div class="step-num">3</div><div class="step-label">Your Details</div></div>
+        <div class="step-item"><div class="step-num">4</div><div class="step-label">Confirm</div></div>
+      </div>
+
+      <div class="row g-3">
+        <!-- Step 1: Doctor -->
+        <div class="col-xl-4">
+          <div class="card-panel p-3">
+            <h5 class="font-heading" style="font-size:.95rem;font-weight:700;margin-bottom:14px;"><span class="pill-tag pill-blue" style="margin-right:8px;">1</span>Select Doctor</h5>
+            <div class="mb-3"><label class="form-label-custom">Department</label>
+              <select class="form-control-custom"><option>All Departments</option><option selected>Cardiology</option><option>Neurology</option><option>Orthopedics</option><option>Dermatology</option><option>Pediatrics</option></select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label-custom">Search Doctor</label>
+              <div style="position:relative;"><i class="bi bi-search" style="position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--text-light);"></i>
+              <input type="text" class="form-control-custom" placeholder="Doctor name…" style="padding-left:34px;"/></div>
+            </div>
+            <div id="docList">
+              <div class="doctor-card selected" onclick="selectDoc(this,'Dr. Anjali Sharma','Cardiology','4.9','128')">
+                <div class="doc-av-lg">AS</div>
+                <div class="doc-info"><div class="name">Dr. Anjali Sharma</div><div class="spec">Sr. Cardiologist · 12 yrs exp</div><div class="rating">★★★★★ 4.9 (128)</div></div>
+                <i class="bi bi-check-circle-fill" style="color:var(--primary);margin-left:auto;font-size:1.2rem;"></i>
+              </div>
+              <div class="doctor-card" onclick="selectDoc(this,'Dr. Rajiv Gupta','Cardiology','4.6','89')">
+                <div class="doc-av-lg" style="background:linear-gradient(135deg,#06d6a0,#1a73e8);">RG</div>
+                <div class="doc-info"><div class="name">Dr. Rajiv Gupta</div><div class="spec">Interventional · 9 yrs exp</div><div class="rating">★★★★☆ 4.6 (89)</div></div>
+              </div>
+              <div class="doctor-card" onclick="selectDoc(this,'Dr. Meera Joshi','Cardiology','4.4','52')">
+                <div class="doc-av-lg" style="background:linear-gradient(135deg,#f39c12,#e74c3c);">MJ</div>
+                <div class="doc-info"><div class="name">Dr. Meera Joshi</div><div class="spec">Consultant · 6 yrs exp</div><div class="rating">★★★★☆ 4.4 (52)</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 2: Date & Time -->
+        <div class="col-xl-5">
+          <div class="card-panel p-3">
+            <h5 class="font-heading" style="font-size:.95rem;font-weight:700;margin-bottom:14px;"><span class="pill-tag pill-blue" style="margin-right:8px;">2</span>Date & Time</h5>
+            <div class="mb-3"><label class="form-label-custom">Select Date</label>
+              <input type="date" class="form-control-custom" id="aptDate" value="2026-03-20" oninput="updateSummary()"/>
+            </div>
+            <div class="mb-3">
+              <label class="form-label-custom">Available Slots — 20 March 2026</label>
+              <div class="time-slot-grid">
+                <div class="time-slot booked">09:00 AM</div>
+                <div class="time-slot booked">09:30 AM</div>
+                <div class="time-slot selected" onclick="pickSlot(this)">10:00 AM</div>
+                <div class="time-slot" onclick="pickSlot(this)">10:30 AM</div>
+                <div class="time-slot" onclick="pickSlot(this)">11:00 AM</div>
+                <div class="time-slot booked">11:30 AM</div>
+                <div class="time-slot" onclick="pickSlot(this)">02:00 PM</div>
+                <div class="time-slot" onclick="pickSlot(this)">02:30 PM</div>
+                <div class="time-slot booked">03:00 PM</div>
+                <div class="time-slot" onclick="pickSlot(this)">03:30 PM</div>
+                <div class="time-slot" onclick="pickSlot(this)">04:00 PM</div>
+                <div class="time-slot" onclick="pickSlot(this)">04:30 PM</div>
+              </div>
+              <div class="d-flex gap-3 mt-2">
+                <div class="d-flex align-items-center gap-1"><div style="width:10px;height:10px;border-radius:3px;background:var(--primary);"></div><span style="font-size:.72rem;">Selected</span></div>
+                <div class="d-flex align-items-center gap-1"><div style="width:10px;height:10px;border-radius:3px;background:var(--border);"></div><span style="font-size:.72rem;">Available</span></div>
+                <div class="d-flex align-items-center gap-1"><div style="width:10px;height:10px;border-radius:3px;background:#f8fafc;border:1px solid var(--border);"></div><span style="font-size:.72rem;">Booked</span></div>
+              </div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label-custom">Consultation Type</label>
+              <div class="d-flex gap-2">
+                <div class="type-btn selected" onclick="pickType(this)"><i class="bi bi-building"></i><br/>In-Person</div>
+                <div class="type-btn" onclick="pickType(this)"><i class="bi bi-camera-video"></i><br/>Video Call</div>
+                <div class="type-btn" onclick="pickType(this)"><i class="bi bi-telephone"></i><br/>Phone</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 3 + 4: Details & Confirm -->
+        <div class="col-xl-3">
+          <div class="card-panel p-3 mb-3">
+            <h5 class="font-heading" style="font-size:.95rem;font-weight:700;margin-bottom:14px;"><span class="pill-tag pill-blue" style="margin-right:8px;">3</span>Your Details</h5>
+            <div class="mb-2"><label class="form-label-custom">Full Name</label><input type="text" class="form-control-custom" value="Priya Rawat" oninput="updateSummary()"/></div>
+            <div class="mb-2"><label class="form-label-custom">Phone</label><input type="tel" class="form-control-custom" value="+91 98765 43210"/></div>
+            <div class="mb-2"><label class="form-label-custom">Reason for Visit</label><textarea class="form-control-custom" rows="2" style="resize:none;" placeholder="Describe symptoms…">Chest pain and shortness of breath for 3 days</textarea></div>
+          </div>
+          <div class="card-panel p-3">
+            <h5 class="font-heading" style="font-size:.95rem;font-weight:700;margin-bottom:14px;"><span class="pill-tag pill-blue" style="margin-right:8px;">4</span>Confirm Booking</h5>
+            <div id="bookingSummary">
+              <div class="summary-row"><div class="sk">Doctor</div><div class="sv">Dr. Anjali Sharma</div></div>
+              <div class="summary-row"><div class="sk">Department</div><div class="sv">Cardiology</div></div>
+              <div class="summary-row"><div class="sk">Date</div><div class="sv">20 March 2026</div></div>
+              <div class="summary-row"><div class="sk">Time</div><div class="sv">10:00 AM</div></div>
+              <div class="summary-row"><div class="sk">Type</div><div class="sv">In-Person</div></div>
+              <div class="summary-row"><div class="sk" style="font-weight:700;color:var(--text-dark);">Fee</div><div class="sv" style="color:var(--primary);font-size:1rem;">₹500</div></div>
+            </div>
+            <button class="btn-primary-custom w-100 mt-3" style="justify-content:center;" onclick="confirmBooking(this)">
+              <i class="bi bi-calendar-check-fill"></i> Confirm Appointment
+            </button>
+            <div id="successMsg" style="display:none;margin-top:14px;background:#d1fae5;border-radius:10px;padding:12px;text-align:center;">
+              <i class="bi bi-check-circle-fill" style="color:var(--success);font-size:1.4rem;"></i>
+              <div style="font-weight:700;color:#065f46;margin-top:6px;">Booking Confirmed!</div>
+              <div style="font-size:.78rem;color:#065f46;margin-top:2px;">Confirmation sent to your phone.</div>
+              <a href="appointments.html" class="btn-primary-custom mt-2" style="justify-content:center;font-size:.8rem;padding:7px 14px;"><i class="bi bi-calendar-check-fill"></i> View My Appointments</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+<script src="shared.js"></script><script src="layout.js"></script>
+<script>
+safeInjectLayout('patient','book-appointment.html');
+
+function selectDoc(el,name,dept,rating,reviews){
+  document.querySelectorAll('.doctor-card').forEach(d=>{d.classList.remove('selected');d.querySelector('i.bi-check-circle-fill')?.remove();});
+  el.classList.add('selected');
+  const ic=document.createElement('i');ic.className='bi bi-check-circle-fill';ic.style.cssText='color:var(--primary);margin-left:auto;font-size:1.2rem;';
+  el.appendChild(ic);
+  updateSummary();
+}
+function pickSlot(el){
+  document.querySelectorAll('.time-slot:not(.booked)').forEach(s=>s.classList.remove('selected'));
+  el.classList.add('selected');
+  updateSummary();
+}
+function pickType(el){
+  document.querySelectorAll('.type-btn').forEach(t=>t.classList.remove('selected'));
+  el.classList.add('selected');
+  updateSummary();
+}
+function updateSummary(){
+  const doc=document.querySelector('.doctor-card.selected .name')?.textContent||'Dr. Anjali Sharma';
+  const slot=document.querySelector('.time-slot.selected')?.textContent||'—';
+  const type=document.querySelector('.type-btn.selected')?.textContent.trim()||'In-Person';
+  const date=document.getElementById('aptDate')?.value;
+  const d=date?new Date(date).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}):'-';
+  document.getElementById('bookingSummary').innerHTML=`
+    <div class="summary-row"><div class="sk">Doctor</div><div class="sv">${doc}</div></div>
+    <div class="summary-row"><div class="sk">Department</div><div class="sv">Cardiology</div></div>
+    <div class="summary-row"><div class="sk">Date</div><div class="sv">${d}</div></div>
+    <div class="summary-row"><div class="sk">Time</div><div class="sv">${slot}</div></div>
+    <div class="summary-row"><div class="sk">Type</div><div class="sv">${type}</div></div>
+    <div class="summary-row"><div class="sk" style="font-weight:700;color:var(--text-dark);">Fee</div><div class="sv" style="color:var(--primary);font-size:1rem;">₹500</div></div>`;
+}
+function confirmBooking(btn){
+  btn.innerHTML='<span class="spinner-border spinner-border-sm me-2"></span>Booking…';btn.disabled=true;
+  setTimeout(()=>{
+    btn.style.display='none';
+    document.getElementById('successMsg').style.display='block';
+  },1500);
+}
+</script>
+</body>
+</html>
