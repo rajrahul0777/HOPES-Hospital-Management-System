@@ -28,7 +28,7 @@ const AdminSchedule = () => {
   useEffect(() => {
     const fetchDoctors = async () => {
       try {
-        const res = await axios.get('http://localhost:5000/api/doctors', {
+        const res = await axios.get((import.meta.env.VITE_API_URL || 'http://localhost:5000') + '/api/doctors', {
           headers: { Authorization: `Bearer ${token}` }
         });
         setDoctorsList(res.data);
@@ -68,7 +68,7 @@ const AdminSchedule = () => {
       setLoading(true);
       try {
         // Fetch doctor's availability settings
-        const doctorRes = await axios.get(`http://localhost:5000/api/doctors`, {
+        const doctorRes = await axios.get(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/doctors`, {
           headers: { Authorization: `Bearer ${token}` }
         });
         const docData = doctorRes.data.find(d => d._id === selectedDoctor);
@@ -112,7 +112,7 @@ const AdminSchedule = () => {
 
         // Fetch booked appointments for this doctor
         const appRes = await axios.get(
-          `http://localhost:5000/api/appointments?doctor=${selectedDoctor}`,
+          `${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/appointments?doctor=${selectedDoctor}`,
           { headers: { Authorization: `Bearer ${token}` } }
         );
 
@@ -204,7 +204,7 @@ const AdminSchedule = () => {
     setIsSaving(true);
     setSaveMessage('');
     try {
-      await axios.post('http://localhost:5000/api/doctors/availability', {
+      await axios.post((import.meta.env.VITE_API_URL || 'http://localhost:5000') + '/api/doctors/availability', {
         doctorID: selectedDoctor,
         startTime,
         endTime,

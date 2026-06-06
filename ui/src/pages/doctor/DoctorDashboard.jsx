@@ -33,7 +33,7 @@ const DoctorDashboard = () => {
       };
 
       // Fetch appointments first as it's the main content
-      fetchResource('http://localhost:5000/api/appointments', (apptsRes) => {
+      fetchResource((import.meta.env.VITE_API_URL || 'http://localhost:5000') + '/api/appointments', (apptsRes) => {
         const today = new Date().toDateString();
         const todayAppts = apptsRes.filter(a => new Date(a.date).toDateString() === today);
         setAppointments(todayAppts);
@@ -51,18 +51,18 @@ const DoctorDashboard = () => {
       });
 
       // Fetch other stats independently
-      fetchResource('http://localhost:5000/api/notifications', (notifRes) => {
+      fetchResource((import.meta.env.VITE_API_URL || 'http://localhost:5000') + '/api/notifications', (notifRes) => {
         // Just for unread count if needed, or other notifications
       });
 
-      fetchResource('http://localhost:5000/api/chat/contacts', (chatRes) => {
+      fetchResource((import.meta.env.VITE_API_URL || 'http://localhost:5000') + '/api/chat/contacts', (chatRes) => {
         setStats(prev => ({
           ...prev,
           unread: chatRes.reduce((s, c) => s + (c.unread || 0), 0)
         }));
       });
 
-      fetchResource('http://localhost:5000/api/prescriptions/count', (prescRes) => {
+      fetchResource((import.meta.env.VITE_API_URL || 'http://localhost:5000') + '/api/prescriptions/count', (prescRes) => {
         setStats(prev => ({
           ...prev,
           prescriptions: prescRes.count || 0
@@ -77,7 +77,7 @@ const DoctorDashboard = () => {
 
   const updateStatus = async (id, newStatus) => {
     try {
-      await axios.patch(`http://localhost:5000/api/appointments/${id}/status`, { status: newStatus }, {
+      await axios.patch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/appointments/${id}/status`, { status: newStatus }, {
         headers: { Authorization: `Bearer ${token}` }
       });
       setAppointments(prev => prev.map(a => a._id === id ? { ...a, status: newStatus } : a));
@@ -93,7 +93,7 @@ const DoctorDashboard = () => {
     }
     if (window.confirm('Are you sure you want to cancel this appointment?')) {
       try {
-        await axios.delete(`http://localhost:5000/api/appointments/${id}`, {
+        await axios.delete(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/appointments/${id}`, {
           headers: { Authorization: `Bearer ${token}` }
         });
         setAppointments(prev => prev.filter(a => a._id !== id));

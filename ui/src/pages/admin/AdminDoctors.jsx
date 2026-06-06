@@ -24,8 +24,8 @@ const AdminDoctors = () => {
     setLoading(true);
     try {
       const [doctorsResult, statsResult] = await Promise.allSettled([
-        axios.get('http://localhost:5000/api/doctors', { headers: { Authorization: `Bearer ${token}` } }),
-        axios.get('http://localhost:5000/api/admin/doctors/stats', { headers: { Authorization: `Bearer ${token}` } })
+        axios.get((import.meta.env.VITE_API_URL || 'http://localhost:5000') + '/api/doctors', { headers: { Authorization: `Bearer ${token}` } }),
+        axios.get((import.meta.env.VITE_API_URL || 'http://localhost:5000') + '/api/admin/doctors/stats', { headers: { Authorization: `Bearer ${token}` } })
       ]);
 
       let fetchedDoctors = [];
@@ -66,7 +66,7 @@ const AdminDoctors = () => {
     if (newDoctor.password !== newDoctor.confirmPassword) return toast.error('Passwords do not match!');
     
     try {
-      await axios.post('http://localhost:5000/api/admin/users', {
+      await axios.post((import.meta.env.VITE_API_URL || 'http://localhost:5000') + '/api/admin/users', {
         name: newDoctor.name,
         email: newDoctor.email,
         password: newDoctor.password,
@@ -88,7 +88,7 @@ const AdminDoctors = () => {
   const handleUpdateDoctor = async (e) => {
     e.preventDefault();
     try {
-      await axios.put(`http://localhost:5000/api/admin/users/${selectedDoctor._id}`, {
+      await axios.put(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/admin/users/${selectedDoctor._id}`, {
         name: newDoctor.name,
         email: newDoctor.email,
         department: newDoctor.dept,
@@ -108,7 +108,7 @@ const AdminDoctors = () => {
   const handleDelete = async (id) => {
     if(window.confirm('Are you sure you want to remove this doctor?')) {
       try {
-        await axios.delete(`http://localhost:5000/api/admin/users/${id}`, {
+        await axios.delete(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/admin/users/${id}`, {
           headers: { Authorization: `Bearer ${token}` }
         });
         toast.success("Doctor removed successfully!");
@@ -133,7 +133,7 @@ const AdminDoctors = () => {
 
   const handleToggleAccess = async (id) => {
     try {
-      const res = await axios.patch(`http://localhost:5000/api/admin/users/${id}/toggle-access`, {}, {
+      const res = await axios.patch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/admin/users/${id}/toggle-access`, {}, {
         headers: { Authorization: `Bearer ${token}` }
       });
       fetchData();
@@ -252,7 +252,21 @@ const AdminDoctors = () => {
                 <div className="modal-body px-4 pb-4 pt-3 row g-3">
                   <div className="col-md-12"><label className="form-label-custom">Full Name</label><input type="text" className="form-control-custom w-100" required value={newDoctor.name} onChange={e=>setNewDoctor({...newDoctor, name: e.target.value})} placeholder="e.g. Ramesh Kumar" autoComplete="off" /></div>
                   <div className="col-md-12"><label className="form-label-custom">Email</label><input type="email" className="form-control-custom w-100" required value={newDoctor.email} onChange={e=>setNewDoctor({...newDoctor, email: e.target.value})} autoComplete="off" /></div>
-                  <div className="col-md-12"><label className="form-label-custom">Phone Number</label><input type="text" className="form-control-custom w-100" value={newDoctor.phone} onChange={e=>setNewDoctor({...newDoctor, phone: e.target.value})} placeholder="+91 ..." autoComplete="off" /></div>
+                  <div className="col-md-12">
+                    <label className="form-label-custom">Phone Number</label>
+                    <input 
+                      type="text" 
+                      className="form-control-custom w-100" 
+                      value={newDoctor.phone} 
+                      maxLength="10"
+                      onChange={e=>{
+                        const val = e.target.value.replace(/\D/g, '').slice(0, 10);
+                        setNewDoctor({...newDoctor, phone: val});
+                      }} 
+                      placeholder="Enter 10-digit number" 
+                      autoComplete="off" 
+                    />
+                  </div>
                   <div className="col-md-6"><label className="form-label-custom">Password</label><input type="password" className="form-control-custom w-100" required value={newDoctor.password} onChange={e=>setNewDoctor({...newDoctor, password: e.target.value})} autoComplete="new-password" /></div>
                   <div className="col-md-6"><label className="form-label-custom">Confirm Password</label><input type="password" className="form-control-custom w-100" required value={newDoctor.confirmPassword} onChange={e=>setNewDoctor({...newDoctor, confirmPassword: e.target.value})} autoComplete="new-password" /></div>
                   <div className="col-md-12"><label className="form-label-custom">Department</label>
@@ -284,7 +298,20 @@ const AdminDoctors = () => {
                 <div className="modal-body px-4 pb-4 pt-3 row g-3">
                   <div className="col-md-12"><label className="form-label-custom">Full Name</label><input type="text" className="form-control-custom w-100" required value={newDoctor.name} onChange={e=>setNewDoctor({...newDoctor, name: e.target.value})} /></div>
                   <div className="col-md-12"><label className="form-label-custom">Email</label><input type="email" className="form-control-custom w-100" required value={newDoctor.email} onChange={e=>setNewDoctor({...newDoctor, email: e.target.value})} /></div>
-                  <div className="col-md-12"><label className="form-label-custom">Phone Number</label><input type="text" className="form-control-custom w-100" value={newDoctor.phone} onChange={e=>setNewDoctor({...newDoctor, phone: e.target.value})} /></div>
+                  <div className="col-md-12">
+                    <label className="form-label-custom">Phone Number</label>
+                    <input 
+                      type="text" 
+                      className="form-control-custom w-100" 
+                      value={newDoctor.phone} 
+                      maxLength="10"
+                      onChange={e=>{
+                        const val = e.target.value.replace(/\D/g, '').slice(0, 10);
+                        setNewDoctor({...newDoctor, phone: val});
+                      }} 
+                      placeholder="Enter 10-digit number"
+                    />
+                  </div>
                   <div className="col-md-6"><label className="form-label-custom">Department</label>
                     <select className="form-control-custom w-100" value={newDoctor.dept} onChange={e=>setNewDoctor({...newDoctor, dept: e.target.value})}>
                       <option>Cardiology</option><option>Neurology</option><option>Orthopedics</option><option>Pediatrics</option><option>Dermatology</option>

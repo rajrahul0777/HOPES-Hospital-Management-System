@@ -54,14 +54,14 @@ const PatientBookAppointment = () => {
   const [selectedDoctorData, setSelectedDoctorData] = useState(null);
 
   useEffect(() => {
-    axios.get('http://localhost:5000/api/doctors', {
+    axios.get((import.meta.env.VITE_API_URL || 'http://localhost:5000') + '/api/doctors', {
       headers: { Authorization: `Bearer ${token}` }
     })
       .then(res => setDoctors(res.data))
       .catch(err => console.error('Failed to fetch doctors', err));
 
     if (user?.role === 'admin') {
-      axios.get('http://localhost:5000/api/admin/users?role=patient', {
+      axios.get((import.meta.env.VITE_API_URL || 'http://localhost:5000') + '/api/admin/users?role=patient', {
         headers: { Authorization: `Bearer ${token}` }
       })
         .then(res => setPatients(res.data))
@@ -77,7 +77,7 @@ const PatientBookAppointment = () => {
 
   const fetchBookedSlots = async () => {
     try {
-      const res = await axios.get(`http://localhost:5000/api/appointments?doctor=${formData.doctor}&date=${formData.date}`, {
+      const res = await axios.get(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/appointments?doctor=${formData.doctor}&date=${formData.date}`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       const booked = res.data.map(a => a.time);
@@ -172,7 +172,7 @@ const PatientBookAppointment = () => {
     setLoading(true);
     setError('');
     try {
-      await axios.post('http://localhost:5000/api/appointments', formData, {
+      await axios.post((import.meta.env.VITE_API_URL || 'http://localhost:5000') + '/api/appointments', formData, {
         headers: { Authorization: `Bearer ${token}` }
       });
       toast.success('Appointment booked successfully!');

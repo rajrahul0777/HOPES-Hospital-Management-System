@@ -26,8 +26,8 @@ const AdminBilling = () => {
     setLoading(true);
     try {
       const [statsRes, invoicesRes] = await Promise.all([
-        axios.get('http://localhost:5000/api/admin/billing/stats', { headers: { Authorization: `Bearer ${token}` } }),
-        axios.get('http://localhost:5000/api/admin/billing/invoices', { headers: { Authorization: `Bearer ${token}` } })
+        axios.get((import.meta.env.VITE_API_URL || 'http://localhost:5000') + '/api/admin/billing/stats', { headers: { Authorization: `Bearer ${token}` } }),
+        axios.get((import.meta.env.VITE_API_URL || 'http://localhost:5000') + '/api/admin/billing/invoices', { headers: { Authorization: `Bearer ${token}` } })
       ]);
       setStats(statsRes.data);
       setInvoices(invoicesRes.data);
@@ -47,7 +47,7 @@ const AdminBilling = () => {
     if (!newInvoice.patient || !newInvoice.amount) return toast.warn("Fill required fields");
     
     try {
-      await axios.post('http://localhost:5000/api/admin/billing/invoices', {
+      await axios.post((import.meta.env.VITE_API_URL || 'http://localhost:5000') + '/api/admin/billing/invoices', {
         patientName: newInvoice.patient,
         amount: Number(newInvoice.amount),
         type: newInvoice.type,
@@ -67,7 +67,7 @@ const AdminBilling = () => {
 
   const handleUpdateStatus = async (id, newStatus) => {
     try {
-      await axios.put(`http://localhost:5000/api/admin/billing/invoices/${id}`, 
+      await axios.put(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/admin/billing/invoices/${id}`, 
         { status: newStatus },
         { headers: { Authorization: `Bearer ${token}` } }
       );
@@ -82,7 +82,7 @@ const AdminBilling = () => {
     if (!id) return toast.error("Error: Invalid Invoice ID");
     if(window.confirm('Are you sure you want to delete this invoice?')) {
       try {
-        await axios.delete(`http://localhost:5000/api/admin/billing/invoices/${id}`, {
+        await axios.delete(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/admin/billing/invoices/${id}`, {
           headers: { Authorization: `Bearer ${token}` }
         });
         toast.success("Invoice deleted successfully!");

@@ -30,7 +30,7 @@ const AdminUsers = () => {
     setLoading(true);
     try {
       // Always fetch all users so the stats and tabs work correctly
-      const res = await axios.get('http://localhost:5000/api/admin/users', {
+      const res = await axios.get((import.meta.env.VITE_API_URL || 'http://localhost:5000') + '/api/admin/users', {
         headers: { Authorization: `Bearer ${token}` }
       });
       setUsers(res.data);
@@ -56,7 +56,7 @@ const AdminUsers = () => {
     if (newUser.password !== newUser.confirmPassword) return toast.error('Passwords do not match!');
     
     try {
-      await axios.post('http://localhost:5000/api/admin/users', {
+      await axios.post((import.meta.env.VITE_API_URL || 'http://localhost:5000') + '/api/admin/users', {
         name: newUser.name,
         email: newUser.email,
         password: newUser.password,
@@ -91,7 +91,7 @@ const AdminUsers = () => {
   const handleUpdateUser = async (e) => {
     e.preventDefault();
     try {
-      await axios.put(`http://localhost:5000/api/admin/users/${selectedUser._id}`, {
+      await axios.put(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/admin/users/${selectedUser._id}`, {
         name: editUserData.name,
         email: editUserData.email,
         role: editUserData.role,
@@ -111,7 +111,7 @@ const AdminUsers = () => {
   const handleDelete = async (id) => {
     if(window.confirm('Are you sure you want to delete this user?')) {
       try {
-        await axios.delete(`http://localhost:5000/api/admin/users/${id}`, {
+        await axios.delete(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/admin/users/${id}`, {
           headers: { Authorization: `Bearer ${token}` }
         });
         toast.success("User deleted successfully!");
@@ -329,7 +329,17 @@ const AdminUsers = () => {
                 </div>
                 <div className="col-md-6">
                   <label className="form-label-custom">Phone Number</label>
-                  <input type="text" className="form-control-custom w-100" value={newUser.phone} onChange={e=>setNewUser({...newUser, phone: e.target.value})} placeholder="+91 ..." />
+                  <input 
+                    type="text" 
+                    className="form-control-custom w-100" 
+                    value={newUser.phone} 
+                    maxLength="10"
+                    onChange={e=>{
+                      const val = e.target.value.replace(/\D/g, '').slice(0, 10);
+                      setNewUser({...newUser, phone: val});
+                    }} 
+                    placeholder="Enter 10-digit number" 
+                  />
                 </div>
                 <div className="col-md-6">
                   <label className="form-label-custom">Set Password</label>
@@ -385,7 +395,17 @@ const AdminUsers = () => {
                 </div>
                 <div className="col-md-12">
                   <label className="form-label-custom">Phone</label>
-                  <input type="text" className="form-control-custom w-100" value={editUserData.phone} onChange={e=>setEditUserData({...editUserData, phone: e.target.value})} />
+                  <input 
+                    type="text" 
+                    className="form-control-custom w-100" 
+                    value={editUserData.phone} 
+                    maxLength="10"
+                    onChange={e=>{
+                      const val = e.target.value.replace(/\D/g, '').slice(0, 10);
+                      setEditUserData({...editUserData, phone: val});
+                    }} 
+                    placeholder="Enter 10-digit number"
+                  />
                 </div>
                 <div className="col-md-6">
                   <label className="form-label-custom">Role</label>

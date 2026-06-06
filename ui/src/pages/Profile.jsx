@@ -24,7 +24,7 @@ const Profile = () => {
   useEffect(() => {
     const fetchProfile = async () => {
       try {
-        const res = await axios.get('http://localhost:5000/api/users/profile', {
+        const res = await axios.get((import.meta.env.VITE_API_URL || 'http://localhost:5000') + '/api/users/profile', {
           headers: { Authorization: `Bearer ${token}` }
         });
         setProfile(res.data);
@@ -41,7 +41,7 @@ const Profile = () => {
     e.preventDefault();
     setSaveLoading(true);
     try {
-      const res = await axios.put('http://localhost:5000/api/users/profile', profile, {
+      const res = await axios.put((import.meta.env.VITE_API_URL || 'http://localhost:5000') + '/api/users/profile', profile, {
         headers: { Authorization: `Bearer ${token}` }
       });
       setProfile(res.data);
@@ -167,8 +167,12 @@ const Profile = () => {
                         className="form-control-custom" 
                         value={profile.phone || ''} 
                         disabled={!isEditing}
-                        placeholder="+91 XXXXX XXXXX"
-                        onChange={e => setProfile({...profile, phone: e.target.value})} 
+                        placeholder="Enter 10-digit number"
+                        maxLength="10"
+                        onChange={e => {
+                          const val = e.target.value.replace(/\D/g, '').slice(0, 10);
+                          setProfile({...profile, phone: val});
+                        }} 
                       />
                     </div>
                     <div className="col-12">

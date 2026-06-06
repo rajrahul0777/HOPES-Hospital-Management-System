@@ -2,6 +2,7 @@ const express = require('express');
 const router  = express.Router();
 const Appointment    = require('../models/Appointment');
 const User           = require('../models/User');
+const PublicBooking  = require('../models/PublicBooking');
 const authMiddleware = require('../middleware/authMiddleware');
 const { createNotification } = require('../utils/notify');
 
@@ -193,6 +194,70 @@ router.delete('/:id', authMiddleware, async (req, res) => {
     res.json({ message: 'Appointment deleted' });
   } catch (err) {
     console.error(err.message);
+    res.status(500).json({ message: 'Server error' });
+  }
+});
+
+// @route   POST api/appointments/book-public
+// @desc    Public appointment booking from landing page (no auth needed)
+// @access  Public
+router.post('/book-public', async (req, res) => {
+  try {
+    const { patientName, phone, email, department, date, time, reason } = req.body;
+
+    if (!patientName || !phone || !department || !date || !time) {
+      return res.status(400).json({ message: 'Name, phone, department, date and time are required.' });
+    }
+
+    // ✅ Save booking to database first
+    const booking = await PublicBooking.create({
+      patientName, phone, email: email || '',
+      department, date, time, reason: reason || ''
+    });
+
+    // Respond immediately with saved booking id
+    res.status(201).json({ message: 'Appointment request submitted successfully!', bookingId: booking._id });
+
+    // Fire notifications in background (non-blocking)
+    const dateStr = new Date(date).toDateString();
+    const notifyTasks = [];
+
+    // Find all active doctors in the selected department
+    const departmentDoctors = await User.find({ role: 'doctor', department: department, status: 'Active' });
+    const admins = await User.find({ role: 'admin' });
+
+    // Notify each doctor in the department
+    departmentDoctors.forEach(doctor => {
+      notifyTasks.push(
+        createNotification({
+          user: doctor._id,
+          title: 'New Walk-in Appointment Request',
+          message: `Patient ${patientName} (Phone: ${phone}${email ? ', Email: ' + email : ''}) has requested an appointment in ${department} on ${dateStr} at ${time}. Reason: ${reason || 'Not specified'}`,
+          type: 'appointment',
+          link: `/doctor/appointments`,
+        })
+      );
+    });
+
+    // Notify all admins — link now points to the walk-in requests tab
+    admins.forEach(admin => {
+      notifyTasks.push(
+        createNotification({
+          user: admin._id,
+          title: 'New Public Appointment Booking',
+          message: `Walk-in request from ${patientName} (Phone: ${phone}${email ? ', Email: ' + email : ''}) for ${department} on ${dateStr} at ${time}. Reason: ${reason || 'Not specified'}`,
+          type: 'appointment',
+          link: `/admin/enquiries?tab=walkin`,
+        })
+      );
+    });
+
+    Promise.all(notifyTasks).catch(err =>
+      console.error('Public booking notification error:', err)
+    );
+
+  } catch (err) {
+    console.error('Public appointment booking error:', err.message);
     res.status(500).json({ message: 'Server error' });
   }
 });

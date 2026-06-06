@@ -28,7 +28,7 @@ const AdminDepartments = () => {
   const fetchDepartments = async () => {
     setLoading(true);
     try {
-      const res = await axios.get('http://localhost:5000/api/admin/departments', {
+      const res = await axios.get((import.meta.env.VITE_API_URL || 'http://localhost:5000') + '/api/admin/departments', {
         headers: { Authorization: `Bearer ${token}` }
       });
       setDepartments(res.data);

@@ -10,6 +10,12 @@ import hero3d from '../assets/hero_3d.png';
 import teamPro from '../assets/team_pro.png';
 import heroHopes from '../assets/hero_hopes.png';
 
+const DEPARTMENTS = [
+  'Cardiology', 'Neurology', 'Orthopedics', 'Pediatrics',
+  'Oncology', 'Dermatology', 'General Medicine', 'Gynecology',
+  'ENT', 'Ophthalmology', 'Psychiatry', 'Radiology'
+];
+
 const LandingPage = () => {
   const navigate = useNavigate();
   const [activeFaq, setActiveFaq] = useState(null);
@@ -20,6 +26,15 @@ const LandingPage = () => {
   const [formData, setFormData] = useState({ name: '', email: '', phone: '', message: '' });
   const [loading, setLoading] = useState(false);
 
+  // Appointment booking modal state
+  const [bookingOpen, setBookingOpen] = useState(false);
+  const [bookingSubmitted, setBookingSubmitted] = useState(false);
+  const [bookingLoading, setBookingLoading] = useState(false);
+  const [bookingData, setBookingData] = useState({
+    patientName: '', phone: '', email: '',
+    department: '', date: '', time: '', reason: ''
+  });
+
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 50);
     window.addEventListener('scroll', handleScroll);
@@ -29,11 +44,44 @@ const LandingPage = () => {
   // Close mobile menu on scroll or click
   const closeMenu = () => setMobileMenuOpen(false);
 
+  const handleBookingSubmit = async (e) => {
+    e.preventDefault();
+    if (bookingData.phone.length !== 10) {
+      toast.error('Please enter a valid 10-digit phone number.');
+      return;
+    }
+    setBookingLoading(true);
+    try {
+      const response = await fetch((import.meta.env.VITE_API_URL || 'http://localhost:5000') + '/api/appointments/book-public', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(bookingData)
+      });
+      if (response.ok) {
+        setBookingSubmitted(true);
+      } else {
+        const err = await response.json();
+        toast.error(err.message || 'Failed to book appointment. Please try again.');
+      }
+    } catch (error) {
+      console.error('Booking Error:', error);
+      toast.error('Error connecting to server.');
+    } finally {
+      setBookingLoading(false);
+    }
+  };
+
+  const closeBooking = () => {
+    setBookingOpen(false);
+    setBookingSubmitted(false);
+    setBookingData({ patientName: '', phone: '', email: '', department: '', date: '', time: '', reason: '' });
+  };
+
   const handleEnquirySubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
     try {
-      const response = await fetch('http://localhost:5000/api/enquiries/submit', {
+      const response = await fetch((import.meta.env.VITE_API_URL || 'http://localhost:5000') + '/api/enquiries/submit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData)
@@ -165,8 +213,142 @@ const LandingPage = () => {
   ];
 
 
+  // Get today's date string for min date attribute
+  const todayStr = new Date().toISOString().split('T')[0];
+
   return (
     <div className="landing-container">
+      {/* ── APPOINTMENT BOOKING MODAL ── */}
+      {bookingOpen && (
+        <div className="booking-modal-overlay" onClick={closeBooking}>
+          <div className="booking-modal" onClick={e => e.stopPropagation()}>
+            <button className="booking-modal-close" onClick={closeBooking}>
+              <i className="bi bi-x-lg"></i>
+            </button>
+
+            {bookingSubmitted ? (
+              <div className="booking-success">
+                <div className="booking-success-icon">
+                  <i className="bi bi-calendar2-check-fill"></i>
+                </div>
+                <h2>Appointment Requested!</h2>
+                <p>Thank you, <strong>{bookingData.patientName}</strong>. Your appointment request for <strong>{bookingData.department}</strong> has been submitted.</p>
+                <p className="booking-success-sub">Our team will contact you at <strong>{bookingData.phone}</strong> to confirm the slot.</p>
+                <div className="booking-success-actions">
+                  <button className="btn-primary-main" onClick={closeBooking}>Done</button>
+                  <button className="btn-secondary-main" onClick={() => { setBookingSubmitted(false); setBookingData({ patientName: '', phone: '', email: '', department: '', date: '', time: '', reason: '' }); }}>
+                    Book Another
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <>
+                <div className="booking-modal-header">
+                  <div className="booking-modal-icon">
+                    <i className="bi bi-calendar-heart-fill"></i>
+                  </div>
+                  <div>
+                    <h2>Book an Appointment</h2>
+                    <p>Fill in your details and we'll confirm your slot shortly.</p>
+                  </div>
+                </div>
+
+                <form className="booking-form" onSubmit={handleBookingSubmit}>
+                  <div className="booking-form-grid">
+                    <div className="booking-field">
+                      <label><i className="bi bi-person"></i> Full Name</label>
+                      <input
+                        type="text"
+                        placeholder="Enter your full name"
+                        value={bookingData.patientName}
+                        onChange={e => setBookingData({ ...bookingData, patientName: e.target.value })}
+                        required
+                      />
+                    </div>
+                    <div className="booking-field">
+                      <label><i className="bi bi-telephone"></i> Phone Number</label>
+                      <input
+                        type="tel"
+                        placeholder="Enter 10-digit number"
+                        value={bookingData.phone}
+                        onChange={e => {
+                          const val = e.target.value.replace(/\D/g, '');
+                          if (val.length <= 10) setBookingData({ ...bookingData, phone: val });
+                        }}
+                        maxLength="10"
+                        required
+                      />
+                    </div>
+                    <div className="booking-field">
+                      <label><i className="bi bi-envelope"></i> Email (Optional)</label>
+                      <input
+                        type="email"
+                        placeholder="your@email.com"
+                        value={bookingData.email}
+                        onChange={e => setBookingData({ ...bookingData, email: e.target.value })}
+                      />
+                    </div>
+                    <div className="booking-field">
+                      <label><i className="bi bi-hospital"></i> Department</label>
+                      <select
+                        value={bookingData.department}
+                        onChange={e => setBookingData({ ...bookingData, department: e.target.value })}
+                        required
+                      >
+                        <option value="">Select Department</option>
+                        {DEPARTMENTS.map(dep => (
+                          <option key={dep} value={dep}>{dep}</option>
+                        ))}
+                      </select>
+                    </div>
+                    <div className="booking-field">
+                      <label><i className="bi bi-calendar3"></i> Preferred Date</label>
+                      <input
+                        type="date"
+                        min={todayStr}
+                        value={bookingData.date}
+                        onChange={e => setBookingData({ ...bookingData, date: e.target.value })}
+                        required
+                      />
+                    </div>
+                    <div className="booking-field">
+                      <label><i className="bi bi-clock"></i> Preferred Time</label>
+                      <select
+                        value={bookingData.time}
+                        onChange={e => setBookingData({ ...bookingData, time: e.target.value })}
+                        required
+                      >
+                        <option value="">Select Time Slot</option>
+                        {['09:00 AM','09:30 AM','10:00 AM','10:30 AM','11:00 AM','11:30 AM',
+                          '12:00 PM','02:00 PM','02:30 PM','03:00 PM','03:30 PM','04:00 PM','04:30 PM'].map(t => (
+                          <option key={t} value={t}>{t}</option>
+                        ))}
+                      </select>
+                    </div>
+                  </div>
+                  <div className="booking-field full-width">
+                    <label><i className="bi bi-chat-text"></i> Reason / Symptoms (Optional)</label>
+                    <textarea
+                      placeholder="Briefly describe your symptoms or reason for visit..."
+                      rows="3"
+                      value={bookingData.reason}
+                      onChange={e => setBookingData({ ...bookingData, reason: e.target.value })}
+                    />
+                  </div>
+                  <div className="booking-form-note">
+                    <i className="bi bi-info-circle"></i>
+                    Your details including phone number will be shared with the department doctor and our admin team to confirm your appointment.
+                  </div>
+                  <button type="submit" className="btn-primary-main booking-submit-btn" disabled={bookingLoading}>
+                    {bookingLoading ? <><i className="bi bi-hourglass-split"></i> Submitting...</> : <><i className="bi bi-calendar-check"></i> Confirm Appointment Request</>}
+                  </button>
+                </form>
+              </>
+            )}
+          </div>
+        </div>
+      )}
+
       {/* ── SPECIALTY MODAL ── */}
       {selectedSpec && (
         <div className="spec-modal-overlay" onClick={() => setSelectedSpec(null)}>
@@ -244,7 +426,7 @@ const LandingPage = () => {
         <div className="container hero-grid">
           <div className="hero-content">
             <div className="hero-badge-top fade-up">
-              <span className="dot"></span> Smart Hospital Management System
+              <span className="dot"></span> Advanced Digital Healthcare Solutions
             </div>
             <h1 className="fade-up" style={{ animationDelay: '0.1s' }}>Care That <span>Matters</span>,<br /> Tech That <span>Empowers</span></h1>
             <p className="hero-lead fade-up" style={{ animationDelay: '0.2s' }}>
@@ -276,10 +458,10 @@ const LandingPage = () => {
 
             <div className="hero-actions fade-up" style={{ animationDelay: '0.4s' }}>
               <button
-                className="btn-primary-main"
-                onClick={() => navigate('/login?role=patient')}
+                className="btn-primary-main hero-book-btn"
+                onClick={() => setBookingOpen(true)}
               >
-                Get Started Now
+                <i className="bi bi-calendar-heart-fill"></i> Book Appointment
               </button>
               <button
                 className="btn-secondary-main"
@@ -541,10 +723,16 @@ const LandingPage = () => {
                         <div className="col-md-6">
                           <input 
                             type="tel" 
-                            placeholder="Phone Number" 
+                            placeholder="Enter mobile number" 
                             className="form-control-custom"
                             value={formData.phone}
-                            onChange={(e) => setFormData({...formData, phone: e.target.value})}
+                            onChange={(e) => {
+                              const val = e.target.value.replace(/\D/g, '');
+                              if (val.length <= 10) {
+                                setFormData({...formData, phone: val});
+                              }
+                            }}
+                            maxLength="10"
                             required 
                           />
                         </div>

@@ -35,8 +35,8 @@ const DoctorPrescriptions = () => {
       setLoading(true);
       try {
         const [patientsRes, prescriptionsRes] = await Promise.all([
-          axios.get('http://localhost:5000/api/doctors/department-patients', { headers: { Authorization: `Bearer ${token}` } }),
-          axios.get('http://localhost:5000/api/prescriptions', { headers: { Authorization: `Bearer ${token}` } })
+          axios.get((import.meta.env.VITE_API_URL || 'http://localhost:5000') + '/api/doctors/department-patients', { headers: { Authorization: `Bearer ${token}` } }),
+          axios.get((import.meta.env.VITE_API_URL || 'http://localhost:5000') + '/api/prescriptions', { headers: { Authorization: `Bearer ${token}` } })
         ]);
         setPatients(patientsRes.data);
         setPrescriptions(prescriptionsRes.data);
@@ -107,7 +107,7 @@ const DoctorPrescriptions = () => {
         tests,
         notes,
       };
-      const res = await axios.post('http://localhost:5000/api/prescriptions', payload, { headers: { Authorization: `Bearer ${token}` } });
+      const res = await axios.post((import.meta.env.VITE_API_URL || 'http://localhost:5000') + '/api/prescriptions', payload, { headers: { Authorization: `Bearer ${token}` } });
       setPrescriptions(prev => [res.data, ...prev]);
       toast.success('Prescription saved successfully!');
       setDiagnosis('');
@@ -452,7 +452,7 @@ const DoctorPrescriptions = () => {
                   <button className="btn-outline-custom flex-grow-1" onClick={() => setShowEditInfo(false)}>Cancel</button>
                   <button className="btn-primary-custom flex-grow-1" style={{justifyContent: 'center'}} onClick={async () => {
                     try {
-                      const res = await axios.put(`http://localhost:5000/api/users/${selectedPatient._id}/medical-info`, editData, {
+                      const res = await axios.put(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/users/${selectedPatient._id}/medical-info`, editData, {
                         headers: { Authorization: `Bearer ${token}` }
                       });
                       // Update current selected patient and local list

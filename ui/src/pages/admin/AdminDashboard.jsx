@@ -17,6 +17,7 @@ const AdminDashboard = () => {
     appointments: 0,
     departments: 0,
     revenue: 0,
+    walkinRequests: 0,
     hospitalHealth: {
       overall: 0,
       satisfaction: '0.0',
@@ -40,8 +41,16 @@ const AdminDashboard = () => {
       };
 
       // Fetch stats and recent appointments in parallel but update independently
-      fetchResource('http://localhost:5000/api/admin/stats', setStats);
-      fetchResource('http://localhost:5000/api/appointments', (data) => setRecentAppts(data.slice(0, 5)));
+      fetchResource((import.meta.env.VITE_API_URL || 'http://localhost:5000') + '/api/admin/stats', setStats);
+      fetchResource((import.meta.env.VITE_API_URL || 'http://localhost:5000') + '/api/appointments', (data) => setRecentAppts(data.slice(0, 5)));
+      // Fetch walk-in booking count
+      fetch((import.meta.env.VITE_API_URL || 'http://localhost:5000') + '/api/enquiries/public-bookings/all')
+        .then(r => r.json())
+        .then(data => {
+          const newCount = Array.isArray(data) ? data.filter(b => b.status === 'New').length : 0;
+          setStats(prev => ({ ...prev, walkinRequests: Array.isArray(data) ? data.length : 0, newWalkins: newCount }));
+        })
+        .catch(() => {});
 
       setLoading(false);
     };
@@ -117,6 +126,7 @@ const AdminDashboard = () => {
               { label: 'Appointments', val: stats.appointments, icon: 'bi-calendar2-check', col: '#f39c12', bg: '#fff7ed', path: '/admin/appointments' },
               { label: 'Departments', val: stats.departments, icon: 'bi-building', col: '#e74c3c', bg: '#fee2e2', path: '/admin/departments' },
               { label: 'Revenue', val: stats.revenue || 0, prefix: '₹', icon: 'bi-wallet2', col: '#9b59b6', bg: '#f3e5f5', path: '/admin/billing' },
+              { label: 'Walk-in Requests', val: stats.walkinRequests || 0, icon: 'bi-calendar-heart', col: '#0891b2', bg: '#e0f2fe', path: '/admin/enquiries?tab=walkin' },
             ].map((s, i) => (
               <div key={i} className="col-xl-2 col-md-4 col-sm-6" style={{flex: i >= 3 ? '1 0 20%' : ''}}>
                 <div className="stat-card" onClick={() => navigate(s.path)} style={{'--c': s.col, '--ib': s.bg, cursor: 'pointer', height: '100%'}}>
@@ -145,6 +155,7 @@ const AdminDashboard = () => {
                 <div className="d-grid gap-3">
                   {[
                     { label: 'View Schedules', icon: 'bi-calendar3', path: '/admin/schedule' },
+                    { label: 'Walk-in Requests', icon: 'bi-calendar-heart', path: '/admin/enquiries?tab=walkin', badge: stats.newWalkins },
                     { label: 'Generate Billing', icon: 'bi-receipt', path: '/admin/billing' },
                     { label: 'Add New Staff', icon: 'bi-person-plus', path: '/admin/users' },
                     { label: 'System Settings', icon: 'bi-gear', path: '/admin' },
@@ -166,7 +177,10 @@ const AdminDashboard = () => {
                         <i className={`bi ${action.icon} text-primary`}></i>
                       </div>
                       <span className="fw-600" style={{fontSize: '.88rem'}}>{action.label}</span>
-                      <i className="bi bi-chevron-right ms-auto text-sub" style={{fontSize: '.7rem'}}></i>
+                      {action.badge > 0 && (
+                        <span style={{ background: '#e74c3c', color: '#fff', borderRadius: 99, padding: '1px 8px', fontSize: '0.7rem', fontWeight: 700, marginLeft: 'auto' }}>{action.badge} New</span>
+                      )}
+                      {!action.badge && <i className="bi bi-chevron-right ms-auto text-sub" style={{fontSize: '.7rem'}}></i>}
                     </div>
                   ))}
                 </div>

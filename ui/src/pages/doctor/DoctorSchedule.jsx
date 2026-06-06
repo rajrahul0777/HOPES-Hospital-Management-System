@@ -41,7 +41,7 @@ const DoctorSchedule = () => {
     const fetchAppointments = async (blockedStatus) => {
       setLoading(true);
       try {
-        const res = await axios.get('http://localhost:5000/api/appointments', {
+        const res = await axios.get((import.meta.env.VITE_API_URL || 'http://localhost:5000') + '/api/appointments', {
           headers: { Authorization: `Bearer ${token}` }
         });
         
@@ -78,7 +78,7 @@ const DoctorSchedule = () => {
 
     const fetchDoctorInfo = async () => {
       try {
-        const res = await axios.get('http://localhost:5000/api/doctors/me', {
+        const res = await axios.get((import.meta.env.VITE_API_URL || 'http://localhost:5000') + '/api/doctors/me', {
           headers: { Authorization: `Bearer ${token}` }
         });
         
@@ -153,7 +153,7 @@ const DoctorSchedule = () => {
     const specificDate = `${year}-${month}-${day}`;
 
     try {
-      await axios.post('http://localhost:5000/api/doctors/availability', {
+      await axios.post((import.meta.env.VITE_API_URL || 'http://localhost:5000') + '/api/doctors/availability', {
         specificDate,
         isAvailable: false
       }, {
@@ -182,7 +182,7 @@ const DoctorSchedule = () => {
     const specificDate = `${year}-${month}-${day}`;
 
     try {
-      await axios.post('http://localhost:5000/api/doctors/availability', {
+      await axios.post((import.meta.env.VITE_API_URL || 'http://localhost:5000') + '/api/doctors/availability', {
         days: activeDays.map(i => days[i]),
         startTime,
         endTime,

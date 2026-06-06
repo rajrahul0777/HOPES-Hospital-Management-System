@@ -74,16 +74,16 @@ const PatientDashboard = () => {
     };
 
     // Parallel fetch but individual state updates for faster UI populating
-    fetchResource('http://localhost:5000/api/doctors', (data) => {
+    fetchResource((import.meta.env.VITE_API_URL || 'http://localhost:5000') + '/api/doctors', (data) => {
       setDoctors(data);
       if (data.length > 0) setSelectedDoctor(data[0]._id);
     });
-    fetchResource('http://localhost:5000/api/feedback/top-doctors', setTopDoctors);
-    fetchResource('http://localhost:5000/api/feedback/my-feedback', setMyFeedback);
-    fetchResource('http://localhost:5000/api/notifications', setNotifications);
-    fetchResource('http://localhost:5000/api/appointments', (data) => setAppointments(data.slice(0, 5)));
-    fetchResource('http://localhost:5000/api/appointments/stats/my', setApptStats);
-    fetchResource('http://localhost:5000/api/prescriptions', (data) => setPrescCount(data.length));
+    fetchResource((import.meta.env.VITE_API_URL || 'http://localhost:5000') + '/api/feedback/top-doctors', setTopDoctors);
+    fetchResource((import.meta.env.VITE_API_URL || 'http://localhost:5000') + '/api/feedback/my-feedback', setMyFeedback);
+    fetchResource((import.meta.env.VITE_API_URL || 'http://localhost:5000') + '/api/notifications', setNotifications);
+    fetchResource((import.meta.env.VITE_API_URL || 'http://localhost:5000') + '/api/appointments', (data) => setAppointments(data.slice(0, 5)));
+    fetchResource((import.meta.env.VITE_API_URL || 'http://localhost:5000') + '/api/appointments/stats/my', setApptStats);
+    fetchResource((import.meta.env.VITE_API_URL || 'http://localhost:5000') + '/api/prescriptions', (data) => setPrescCount(data.length));
   };
 
   useEffect(() => {
@@ -92,21 +92,36 @@ const PatientDashboard = () => {
 
   const handleFeedbackSubmit = async (e) => {
     e.preventDefault();
+    if (!selectedDoctor) { toast.warn('Please select a doctor.'); return; }
     if (!rating) { toast.warn('Please select a star rating.'); return; }
+    
     setSubmitting(true);
     try {
-      await axios.post('http://localhost:5000/api/feedback',
+      await axios.post((import.meta.env.VITE_API_URL || 'http://localhost:5000') + '/api/feedback',
         { doctor: selectedDoctor, rating, comment },
         { headers: { Authorization: `Bearer ${token}` } }
       );
       toast.success('Thank you! Your feedback has been submitted.');
+      
+      // Clear form
       setRating(0);
       setComment('');
-      // Refresh my feedback list
-      const res = await axios.get('http://localhost:5000/api/feedback/my-feedback', { headers: { Authorization: `Bearer ${token}` } });
-      setMyFeedback(res.data);
+      
+      // Small delay to ensure DB aggregation reflects changes
+      setTimeout(async () => {
+        await fetchData();
+        // Also explicitly refresh top-doctors and my-feedback just in case
+        const [myRes, topRes] = await Promise.all([
+          axios.get((import.meta.env.VITE_API_URL || 'http://localhost:5000') + '/api/feedback/my-feedback', { headers: { Authorization: `Bearer ${token}` } }),
+          axios.get((import.meta.env.VITE_API_URL || 'http://localhost:5000') + '/api/feedback/top-doctors', { headers: { Authorization: `Bearer ${token}` } })
+        ]);
+        if (myRes.data) setMyFeedback(myRes.data);
+        if (topRes.data) setTopDoctors(topRes.data);
+      }, 500);
+      
     } catch (err) {
-      toast.error('Something went wrong. Please try again.');
+      console.error('Feedback Error:', err);
+      toast.error(err.response?.data?.message || 'Something went wrong. Please try again.');
     } finally {
       setSubmitting(false);
     }
@@ -265,26 +280,51 @@ const PatientDashboard = () => {
               </div>
 
               {/* Top Rated Recommendations */}
-              <div className="card-panel p-4">
-                <div className="section-header mb-4">
+              <div className="card-panel p-4 overflow-hidden" style={{position: 'relative'}}>
+                <div className="section-header mb-4 d-flex justify-content-between align-items-center">
                   <div>
                     <h5 className="font-heading mb-1" style={{fontWeight: 700}}>Best Doctors for You</h5>
                     <div className="text-sub" style={{fontSize: '.82rem'}}>Recommended based on high ratings</div>
                   </div>
+                  <div className="d-none d-md-block">
+                    <span className="badge bg-light text-dark rounded-pill px-3 py-2" style={{fontSize: '0.7rem', fontWeight: 600}}>
+                      <i className="bi bi-stars text-warning me-1"></i> TOP RATED
+                    </span>
+                  </div>
                 </div>
                 <div className="row g-3">
-                  {topDoctors.slice(0, 4).map((doc, i) => (
-                    <div key={doc._id} className="col-md-6">
-                      <div className="d-flex align-items-center gap-3 p-3 rounded-4 border">
-                        <div className="doc-avatar" style={{width: 48, height: 48, borderRadius: 12}}>{doc.name.charAt(0)}</div>
-                        <div className="flex-grow-1">
-                          <div className="fw-700" style={{fontSize: '.88rem'}}>Dr. {doc.name}</div>
+                  {topDoctors.length === 0 ? (
+                    <div className="col-12 text-center py-4">
+                      <div className="text-muted" style={{fontSize: '.85rem'}}>No recommendations available yet</div>
+                    </div>
+                  ) : topDoctors.slice(0, 6).map((doc, i) => (
+                    <div key={doc._id} className="col-12 col-md-6 col-xl-4 fade-in-up" style={{animationDelay: `${i * 0.05}s`}}>
+                      <div 
+                        className="d-flex align-items-center gap-3 p-3 rounded-4 border hover-shadow-sm transition-all h-100" 
+                        style={{background: 'white', cursor: 'pointer', border: '1px solid #edf2f7'}}
+                        onClick={() => navigate('/patient/book-appointment')}
+                      >
+                        <div className="doc-avatar shadow-sm" style={{
+                          width: 50, 
+                          height: 50, 
+                          borderRadius: 14, 
+                          fontSize: '1.1rem',
+                          background: 'linear-gradient(135deg, #1a73e8 0%, #06d6a0 100%)',
+                          color: 'white',
+                          flexShrink: 0
+                        }}>
+                          {doc.name.charAt(0)}
+                        </div>
+                        <div className="flex-grow-1 overflow-hidden">
+                          <div className="fw-800 text-truncate" style={{fontSize: '.88rem', color: 'var(--text-dark)'}}>Dr. {doc.name}</div>
                           <div className="d-flex align-items-center gap-2 mt-1">
                             <StarRating value={Math.round(doc.avgRating)} readonly />
-                            <span className="text-sub" style={{fontSize: '.72rem'}}>{doc.avgRating}</span>
+                            <span className="fw-700 text-dark" style={{fontSize: '.78rem'}}>{doc.avgRating}</span>
                           </div>
                         </div>
-                        <button onClick={() => navigate('/patient/book-appointment')} className="btn-sm-icon view-btn"><i className="bi bi-chevron-right"></i></button>
+                        <div className="btn-sm-icon view-btn bg-light border-0 d-none d-sm-flex" style={{width: 32, height: 32}}>
+                          <i className="bi bi-chevron-right" style={{fontSize: '0.8rem'}}></i>
+                        </div>
                       </div>
                     </div>
                   ))}

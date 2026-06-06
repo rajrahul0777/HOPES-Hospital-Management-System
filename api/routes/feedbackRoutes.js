@@ -56,8 +56,8 @@ router.get('/top-doctors', authMiddleware, async (req, res) => {
           totalReviews: { $sum: 1 },
         }
       },
-      { $sort: { avgRating: -1 } },
-      { $limit: 5 },
+      { $sort: { avgRating: -1, totalReviews: -1, _id: 1 } },
+      { $limit: 10 },
       {
         $lookup: {
           from: 'users',
@@ -70,7 +70,7 @@ router.get('/top-doctors', authMiddleware, async (req, res) => {
       {
         $project: {
           _id: 1,
-          avgRating: { $round: ['$avgRating', 1] },
+          avgRating: { $round: ['$avgRating', 2] },
           totalReviews: 1,
           name: '$doctorInfo.name',
           email: '$doctorInfo.email',

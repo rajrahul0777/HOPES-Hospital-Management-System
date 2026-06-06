@@ -15,7 +15,7 @@ const VideoCall = () => {
     // Fetch appointment details to verify
     const fetchAppt = async () => {
       try {
-        const res = await axios.get('http://localhost:5000/api/appointments', {
+        const res = await axios.get((import.meta.env.VITE_API_URL || 'http://localhost:5000') + '/api/appointments', {
           headers: { Authorization: `Bearer ${token}` }
         });
         const appt = res.data.find(a => a._id === id);

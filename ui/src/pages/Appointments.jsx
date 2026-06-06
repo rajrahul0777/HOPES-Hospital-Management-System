@@ -39,7 +39,7 @@ const Appointments = () => {
     setApiLoading(true);
     setApiError('');
     try {
-      const res = await axios.get('http://localhost:5000/api/appointments', {
+      const res = await axios.get((import.meta.env.VITE_API_URL || 'http://localhost:5000') + '/api/appointments', {
         headers: { Authorization: `Bearer ${token}` },
       });
       setAppointments(res.data);
@@ -79,7 +79,7 @@ const Appointments = () => {
   const updateStatus = async (id, newStatus) => {
     try {
       const res = await axios.patch(
-        `http://localhost:5000/api/appointments/${id}/status`,
+        `${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/appointments/${id}/status`,
         { status: newStatus },
         { headers: { Authorization: `Bearer ${token}` } }
       );
@@ -106,7 +106,7 @@ const Appointments = () => {
     }
 
     try {
-      const url = `http://localhost:5000/api/appointments/${id}`;
+      const url = `${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/appointments/${id}`;
       await axios.delete(url, {
         headers: { Authorization: `Bearer ${token}` },
       });

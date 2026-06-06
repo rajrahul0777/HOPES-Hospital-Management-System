@@ -17,7 +17,12 @@ const Register = () => {
   const navigate = useNavigate();
 
   const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
+    if (e.target.name === 'phone') {
+      const val = e.target.value.replace(/\D/g, '').slice(0, 10);
+      setFormData({ ...formData, phone: val });
+    } else {
+      setFormData({ ...formData, [e.target.name]: e.target.value });
+    }
   };
 
   const handleRegister = async (e) => {
@@ -29,7 +34,7 @@ const Register = () => {
     setError('');
 
     try {
-      await axios.post('http://localhost:5000/api/auth/register', {
+      await axios.post((import.meta.env.VITE_API_URL || 'http://localhost:5000') + '/api/auth/register', {
         name: formData.name,
         email: formData.email,
         password: formData.password,
@@ -120,7 +125,8 @@ const Register = () => {
                   className="form-control" 
                   value={formData.phone}
                   onChange={handleChange}
-                  placeholder="+91 98765 43210"
+                  placeholder="Enter 10-digit number"
+                  maxLength="10"
                 />
               </div>
             </div>

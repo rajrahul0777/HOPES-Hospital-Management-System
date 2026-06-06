@@ -13,7 +13,7 @@ const PatientPrescriptions = () => {
   const [expanded, setExpanded] = useState(null); // expanded prescription id
 
   useEffect(() => {
-    axios.get('http://localhost:5000/api/prescriptions', {
+    axios.get((import.meta.env.VITE_API_URL || 'http://localhost:5000') + '/api/prescriptions', {
       headers: { Authorization: `Bearer ${token}` },
     })
       .then(res => {

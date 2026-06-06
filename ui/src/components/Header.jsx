@@ -31,7 +31,7 @@ const Header = ({ title, breadcrumb }) => {
 
   const fetchNotifications = () => {
     if (!token) return;
-    axios.get('http://localhost:5000/api/notifications', {
+    axios.get((import.meta.env.VITE_API_URL || 'http://localhost:5000') + '/api/notifications', {
       headers: { Authorization: `Bearer ${token}` },
     }).then(r => setNotifications(r.data)).catch(() => {});
   };
@@ -55,14 +55,14 @@ const Header = ({ title, breadcrumb }) => {
   }, []);
 
   const markAllRead = async () => {
-    await axios.patch('http://localhost:5000/api/notifications/read-all', {}, {
+    await axios.patch((import.meta.env.VITE_API_URL || 'http://localhost:5000') + '/api/notifications/read-all', {}, {
       headers: { Authorization: `Bearer ${token}` },
     }).catch(() => {});
     setNotifications(prev => prev.map(n => ({ ...n, read: true })));
   };
 
   const markOneRead = async (id, link) => {
-    await axios.patch(`http://localhost:5000/api/notifications/${id}/read`, {}, {
+    await axios.patch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/notifications/${id}/read`, {}, {
       headers: { Authorization: `Bearer ${token}` },
     }).catch(() => {});
     setNotifications(prev => prev.map(n => n._id === id ? { ...n, read: true } : n));

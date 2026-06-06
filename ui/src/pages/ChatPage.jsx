@@ -40,7 +40,7 @@ const ChatPage = ({ breadcrumb }) => {
   const pollRef    = useRef(null);
 
   const api = (path, opts = {}) =>
-    axios({ url: `http://localhost:5000/api/chat${path}`, headers: { Authorization: `Bearer ${token}` }, ...opts });
+    axios({ url: `${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/chat${path}`, headers: { Authorization: `Bearer ${token}` }, ...opts });
 
   // ── Load contacts ───────────────────────────────────────
   const loadContacts = useCallback(async () => {
@@ -396,7 +396,7 @@ const ChatPage = ({ breadcrumb }) => {
                                     </div>
                                   </div>
                                   <a
-                                    href={`http://localhost:5000${msg.attachment.url}`}
+                                    href={`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}${msg.attachment.url}`}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     style={{
